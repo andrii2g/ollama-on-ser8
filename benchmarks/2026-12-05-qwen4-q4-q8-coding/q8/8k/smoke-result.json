@@ -1,0 +1,19 @@
+{
+  "wall_sec": 170.80407040007412,
+  "time_to_first_token_sec": null,
+  "minimum_available_gib": 0.17012405395507812,
+  "maximum_gpu_temperature_c": 55.0,
+  "error": "available RAM below 2 GiB for 30 seconds",
+  "first_thinking_token_sec": null,
+  "thinking_character_count": 0,
+  "thinking_chunk_count": 0,
+  "profile": "8k",
+  "case": "smoke",
+  "think": false,
+  "requested_context": 8192,
+  "applied_context": null,
+  "loaded_bytes": null,
+  "gpu_bytes": null,
+  "draft_num_predict": 2,
+  "output_limit": 16
+}

@@ -133,6 +133,7 @@ A passing unit or syntax test does not establish Ollama behavior. Confirm full V
 
 ## Reports
 
+- [2026-12-05 Qwen 4 Q4 and Q8 coding comparison](benchmarks/2026-12-05-qwen4-q4-q8-coding/README.md)
 - [2026-12-05 Qwen 4 context scaling through 128K](benchmarks/2026-12-05-qwen4-long-context/README.md)
 - [2026-12-05 matched Qwen 3.8 and Qwen 4 comparison](benchmarks/2026-12-05-qwen-comparison/README.md)
 - [2026-12-05 Qwen 4 SER8 benchmark](benchmarks/2026-12-05-qwen4-ser8/README.md)

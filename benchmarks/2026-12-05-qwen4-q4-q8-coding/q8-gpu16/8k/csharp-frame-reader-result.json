@@ -1,0 +1,19 @@
+{
+  "wall_sec": 95.18940460006706,
+  "time_to_first_token_sec": 17.892080600140616,
+  "minimum_available_gib": 1.4021873474121094,
+  "maximum_gpu_temperature_c": 56.0,
+  "error": "available RAM below 2 GiB for 30 seconds",
+  "first_thinking_token_sec": null,
+  "thinking_character_count": 0,
+  "thinking_chunk_count": 0,
+  "profile": "8k",
+  "case": "csharp-frame-reader",
+  "think": false,
+  "requested_context": 8192,
+  "applied_context": 8192,
+  "loaded_bytes": 37919276396,
+  "gpu_bytes": 15812987452,
+  "draft_num_predict": 2,
+  "output_limit": 3072
+}

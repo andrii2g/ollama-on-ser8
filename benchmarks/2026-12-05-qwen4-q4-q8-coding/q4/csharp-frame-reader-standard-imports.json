@@ -1,0 +1,15 @@
+{
+  "source": "qwen4.cs",
+  "wrappedMethod": false,
+  "providedCommonImports": true,
+  "compilerSdk": "10.0.404",
+  "referenceFramework": "net10.0",
+  "compile": {
+    "ExitCode": 1,
+    "Diagnostics": [
+      "Candidate.cs(47,17): error CS1503: Argument 1: cannot convert from 'System.Span<byte>' to 'System.Memory<byte>'",
+      "Candidate.cs(88,17): error CS1503: Argument 1: cannot convert from 'System.Span<byte>' to 'System.Memory<byte>'"
+    ]
+  },
+  "behavior": null
+}

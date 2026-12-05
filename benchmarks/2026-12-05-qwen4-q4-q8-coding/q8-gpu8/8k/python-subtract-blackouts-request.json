@@ -1,0 +1,24 @@
+{
+  "model": "jetelain/Qwen4-35B-A3B:q8",
+  "think": false,
+  "stream": true,
+  "keep_alive": "15m",
+  "prompt": "Implement a Python function named subtract_blackouts(availability, blackouts). Each input is a list of (start, end) integer pairs representing half-open intervals [start, end). Either list can be unsorted and contain duplicates, overlaps, touching intervals, negative boundaries, or pairs with start >= end. Ignore pairs with start >= end in either list.\n\nReturn the union of availability minus the union of blackouts as a list of (start, end) tuples. The result must be sorted by start, contain only positive-length intervals, and merge overlapping or touching intervals. Do not mutate the inputs. Use only the Python standard library. Return only Python code in one fenced Python block, with no prose or examples.",
+  "options": {
+    "num_gpu": 8,
+    "num_thread": 6,
+    "num_batch": 256,
+    "draft_num_predict": 2,
+    "seed": 42,
+    "temperature": 0,
+    "top_k": 40,
+    "top_p": 0.9,
+    "min_p": 0.0,
+    "repeat_last_n": 64,
+    "repeat_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "frequency_penalty": 0.0,
+    "num_ctx": 8192,
+    "num_predict": 3072
+  }
+}

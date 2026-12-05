@@ -1,0 +1,24 @@
+{
+  "models": [
+    {
+      "name": "jetelain/Qwen4-35B-A3B:q8",
+      "model": "jetelain/Qwen4-35B-A3B:q8",
+      "size": 37919276396,
+      "digest": "5f8b8069a1c740a992be034f5ad6a84e66ea42cbd4d0a9712bf00e8a63f446a0",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen4exp",
+        "families": [
+          "qwen4exp"
+        ],
+        "parameter_size": "56.4B",
+        "quantization_level": "Q8_0"
+      },
+      "expires_at": "2026-12-05T21:44:24.7133838+02:00",
+      "size_vram": 15812987452,
+      "context_length": 8192,
+      "runner": "llamacpp"
+    }
+  ]
+}

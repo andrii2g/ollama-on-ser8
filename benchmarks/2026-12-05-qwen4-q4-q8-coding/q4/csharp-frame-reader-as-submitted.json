@@ -1,0 +1,14 @@
+{
+  "source": "qwen4.cs",
+  "wrappedMethod": false,
+  "providedCommonImports": false,
+  "compilerSdk": "10.0.404",
+  "referenceFramework": "net10.0",
+  "compile": {
+    "ExitCode": 1,
+    "Diagnostics": [
+      "Candidate.cs(32,9): error CS0246: The type or namespace name 'NetworkStream' could not be found (are you missing a using directive or an assembly reference?)"
+    ]
+  },
+  "behavior": null
+}

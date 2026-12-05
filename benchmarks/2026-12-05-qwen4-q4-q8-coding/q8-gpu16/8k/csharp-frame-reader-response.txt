@@ -1,0 +1,78 @@
+# Length-Prefixed Message Reader
+
+## Return & Exception Contract
+
+| Return | Meaning |
+|--------|---------|
+| `null` | Clean EOF before any frame header bytes were read (normal end-of-stream). |
+| `string` | Successfully decoded UTF-8 payload (may be `""` for a zero-length frame). |
+
+| Exception | When |
+|-----------|------|
+| `InvalidOperationException` | EOF after reading 1–3 header bytes (partial frame header). |
+| `EndOfStreamException` | EOF after reading some but not all payload bytes (partial frame body). |
+| `InvalidDataException` | Declared payload length exceeds 1 MiB, or payload is not valid UTF-8. |
+| `OperationCanceledException` | The supplied `CancellationToken` is signalled. |
+
+The caller's `NetworkStream` is **never** disposed.
+
+---
+
+## Implementation
+
+```csharp
+using System;
+using System.Buffers.Binary;
+using System.IO;
+using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
+
+public static class FramedMessageReader
+{
+    /// <summary>
+    /// Maximum accepted payload size (1 MiB).
+    /// </summary>
+    private const int MaxPayloadBytes = 1 * 1024 * 1024; // 1_048_576
+
+    /// <summary>
+    /// Reads one length-prefixed UTF-8 message from <paramref name="stream"/>.
+    /// Wire format: [4 bytes big-endian uint32 length][payload bytes].
+    /// </summary>
+    /// <returns>
+    /// The decoded message, or <c>null</c> if the stream ended cleanly
+    /// before any header byte was read.
+    /// </returns>
+    /// <exception cref="InvalidOperationException">
+    /// The stream ended after 1–3 header bytes (partial frame header).
+    /// </exception>
+    /// <exception cref="EndOfStreamException">
+    /// The stream ended after reading some but not all payload bytes.
+    /// </exception>
+    /// <exception cref="InvalidDataException">
+    /// The declared length exceeds 1 MiB, or the payload is not valid UTF-8.
+    /// </exception>
+    /// <exception cref="OperationCanceledException">
+    /// <paramref name="cancellationToken"/> was cancelled.
+    /// </exception>
+    public static async Task<string?> ReadMessageAsync(
+        NetworkStream stream,
+        CancellationToken cancellationToken = default)
+    {
+        // ── Phase 1: Read the 4-byte big-endian length prefix ────────────
+        Span<byte> header = stackalloc byte[4];
+        int headerBytesRead = 0;
+
+        while (headerBytesRead < 4)
+        {
+            int n = await stream.ReadAsync(
+                header.Slice(headerBytesRead),
+                cancellationToken).ConfigureAwait(false);
+
+            if (n == 0)
+            {
+                if (headerBytesRead == 0)
+                    return null; // clean EOF — no frame started
+
+                throw new InvalidOperationException(
+                    $"Unexpected EOF after {headerBytesRead}

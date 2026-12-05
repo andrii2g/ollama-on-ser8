@@ -1,12 +1,89 @@
-# Qwen3.8 on a SER8 with 64 GB RAM
+# Ollama on a SER8 with 64 GB RAM
 
-A practical Ollama setup for the Beelink SER8 with Ryzen 7 8845HS, Radeon 780M and 64 GB DDR5 memory. It includes 8K and 16K everyday profiles and opt-in 32K, 64K and 128K profiles for larger documents and codebases.
+A practical Ollama setup for the Beelink SER8 with Ryzen 7 8845HS, Radeon 780M and 64 GB DDR5 memory. This guide includes Windows benchmark results for Qwen 4 and Qwen 3.8, Qwen 4 coding settings, and native Linux profiles for Qwen 3.8.
 
-**Summary:** Use 8K for focused interactive work, and 16K when a prompt needs extra room. Use 32K for multi-file coding or document review. Reserve 64K and 128K for material that will not fit smaller profiles: near-limit requests in the latest tests took 25–29 minutes at 64K and 63–74 minutes at 128K. Shorter everyday prompts were not measured in this matrix. Every synthetic retrieval check passed, but these tests do not establish general reasoning or coding quality.
+**Start at 16K for everyday Qwen 4 coding.** Use 8K for focused single-file edits and 32K when the relevant files, conversation and answer need more room. Near-full 64K and 128K inputs took roughly 7½ and 21 minutes to reach the first answer.
 
-The benchmark machine was Windows 11; this setup guide targets native Linux. Linux performance has not been measured here, and driver, Ollama backend, power and memory differences can change results. WSL and Docker GPU setup are outside this guide. See [benchmark run instructions](BENCHMARKING.md) for reproducibility and run controls.
+## Qwen 4 benchmark results
 
-## Reported benchmark configuration
+The 5 December 2026 runs used `qwen4:35b-a3b-q4_K_M` with Ollama 0.40.21 on Windows 11 and WSL stopped. The runner offloaded all 42 layers to the Radeon 780M through Vulkan. At 8K, MTP draft 2 averaged 21.41 tok/s across the SQL, C# and summary prompts, compared with 18.65 for draft 0 and 16.01 for draft 4. [Qwen 4 benchmark report](benchmarks/2026-12-05-qwen4-ser8/README.md)
+
+| Matched 8K workload | Qwen 3.8 | Qwen 4 |
+|---|---:|---:|
+| SQL | 7.10 tok/s | 19.34 tok/s |
+| C# | 8.03 tok/s | 21.68 tok/s |
+| Summary | 7.79 tok/s | 20.45 tok/s |
+
+Qwen 4 generated 2.6–2.7× as fast in the matched runs. In the separate C# correctness check with a 3,072-token output budget, its answer finished in 89 seconds. After supplying the missing imports, compilation still failed because two `ReadAsync` calls passed `Span<byte>` where `Memory<byte>` was required. [Matched comparison and diagnostics](benchmarks/2026-12-05-qwen-comparison/README.md)
+
+The structured JSON exercise returned all seven required keys with the expected values and types. [Fact extraction results](benchmarks/2026-12-05-qwen4-ser8/facts/summary.json)
+
+### Context scaling
+
+Each row is one retrieval run with an already loaded model and an uncached prompt filling about 87–88% of the allocated window. Every completed run recovered all three codes. The first-answer column measures the wait to start reading the answer. Generation speed measures the output after prompt processing. [Context scaling report](benchmarks/2026-12-05-qwen4-long-context/README.md)
+
+| Context | Input tokens | First answer | Prompt processing | Generation | Lowest available RAM |
+|---|---:|---:|---:|---:|---:|
+| 8K | 7,145 | 35.08 s | 203.92 tok/s | 19.43 tok/s | 6.77 GiB |
+| 16K | 14,255 | 73.96 s | 192.88 tok/s | 18.51 tok/s | 6.86 GiB |
+| 32K | 28,472 | 179.31 s | 158.86 tok/s | 17.40 tok/s | 4.97 GiB |
+| 64K | 57,071 | 448.02 s | 127.42 tok/s | 17.04 tok/s | 2.88 GiB |
+| 128K q8 | 115,462 | 1,253.88 s | 92.10 tok/s | 17.26 tok/s | 4.94 GiB |
+
+In the paired 32K workload, Qwen 3.8 took 504.56 s to reach the first answer and generated at 5.69 tok/s. [Matched 32K retrieval](benchmarks/2026-12-05-qwen-comparison/README.md#32k-retrieval)
+
+![Qwen 4 first-answer latency, prompt processing, and generation speed by context window](benchmarks/2026-12-05-qwen4-long-context/context-performance.png)
+
+#### What q8 means in the chart
+
+**q8** is `q8_0`, an 8-bit format for the main model's key/value (KV) cache. The cache stores attention data from tokens the model has already processed. Smaller cache entries save shared RAM as the context grows. The model weights stayed `Q4_K_M` throughout. [Ollama KV cache settings](https://docs.ollama.com/faq)
+
+The 8K through 64K runs used the default `f16` (16-bit floating-point) cache. At 128K, the `f16` attempt reached the RAM guard before producing an answer. The completed retry used `OLLAMA_KV_CACHE_TYPE=q8_0` and `OLLAMA_FLASH_ATTENTION=1` on the Ollama server. The main model's attention and indexer cache buffers shrank from 3,200 MiB to 1,700 MiB, a 47% reduction in those buffers. The dashed segment and diamond mark the 128K retry. [128K runner evidence](benchmarks/2026-12-05-qwen4-long-context/128k-q8/runner-evidence.txt)
+
+### Q4 and Q8 weights at 8K
+
+The Q4 model generated 21.45–23.68 tok/s with 42 of 42 layers on Vulkan. The `jetelain/Qwen4-35B-A3B:q8` model generated 8.70–9.99 tok/s with eight layers on Vulkan. The Q8 attempts with automatic placement and a 16-layer cap hit the RAM guard. Both completed runs used an `f16` KV cache.
+
+Q8 passed all 10 Python checks and finished that task in 31 seconds. Q4 passed seven checks and took 100 seconds to produce a longer answer. Both passed the SQL checks and failed the C# compile check. [Q4 and Q8 coding comparison](benchmarks/2026-12-05-qwen4-q4-q8-coding/README.md)
+
+## Qwen 4 coding settings
+
+Use **8K** for a small patch or a single file, **16K** for everyday coding with a few files, and **32K** when a task needs more project context. Include only the code and logs relevant to the task. The context budget covers the prompt, conversation history and generated tokens. Reserve 3K tokens for the answer to start, then adjust for the size of the patch. Use 64K or 128K for occasional tasks where the relevant material needs the extra space and the measured wait is acceptable.
+
+Use the tested Vulkan backend, one loaded model and one request at a time. Start with `f16` KV and automatic Flash Attention at 8K–32K. For routine edits, set `think` to `false`. Try `"low"` for harder debugging when the extra wait and output budget are acceptable. The 1,536-token C# run with `low` spent about 66 seconds before the first visible answer and used up its budget before completing the implementation. [Thinking benchmark](benchmarks/2026-12-05-qwen4-ser8/README.md#structured-output-and-c)
+
+This PowerShell example sends the settings to an existing local Ollama server. Set `num_ctx` to `8192` or `32768` for the 8K or 32K setup.
+
+```powershell
+ollama pull qwen4:35b-a3b-q4_K_M
+
+$body = @{
+    model      = 'qwen4:35b-a3b-q4_K_M'
+    prompt     = 'Describe how you would test a length-prefixed frame reader.'
+    think      = $false
+    stream     = $false
+    keep_alive = '15m'
+    options    = @{
+        num_ctx           = 16384
+        num_predict       = 3072
+        num_thread        = 6
+        num_batch         = 256
+        draft_num_predict = 2
+        temperature       = 0
+    }
+} | ConvertTo-Json -Depth 4
+
+$reply = Invoke-RestMethod -Uri 'http://127.0.0.1:11434/api/generate' `
+    -Method Post -ContentType 'application/json' -Body $body
+$reply.response
+ollama ps
+```
+
+Check `ollama ps` for the requested context and full GPU placement. In coding clients that display output as it arrives, set `stream` to `true`. The `num_predict` cap covers both thinking and answer tokens. The 16K context and 3,072-token cap are starting settings based on the latency measurements and the 8K coding check. [Benchmarking guide](BENCHMARKING.md)
+
+## Qwen 3.8 benchmark configuration
+
+The Qwen 3.8 benchmark machine also ran Windows 11. The setup below targets native Linux, where performance has yet to be measured on this SER8. Driver, backend, power and memory differences can affect results.
 
 | Setting | Tested configuration |
 |---|---|
@@ -134,7 +211,7 @@ Context includes the prompt, conversation history, and generated output. A model
 loading successfully does not establish that near-limit prompts are fast or that
 all input is retained. Keep output headroom and check server logs for truncation.
 
-## Benchmark results
+## Qwen 3.8 benchmark results
 
 These Windows measurements used the pinned 27.3B Q4_K_M model, Vulkan/MTP draft 2, six threads, batch 256, f16 KV cache and one request at a time. For profiles, prompts, raw evidence and run instructions, see the [benchmarking guide and linked reports](BENCHMARKING.md).
 
@@ -175,7 +252,7 @@ Both `medium` and `high` returned all three codes at every tested context. The c
 
 These timings support using the smallest profile that fits the work. Higher thinking effort did not improve the exact retrieval pass result and delayed the first final answer, especially at 32K–128K. That is a latency observation, not evidence that high effort is worse on difficult reasoning tasks. See the [full results and per-run evidence](benchmarks/2026-09-28-thinking-multi-context/README.md).
 
-## Profile and Ollama recommendations
+## Qwen 3.8 profile and Ollama recommendations
 
 The task mapping below is practical guidance, not a measured quality ranking. Start with medium thinking for work that needs analysis; disable thinking for mechanical edits or extraction where latency matters. Raise the context only when the needed conversation, files or documents do not fit. Larger context carries a substantial first-answer cost on this machine.
 

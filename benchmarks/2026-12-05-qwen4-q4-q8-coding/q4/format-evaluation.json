@@ -1,0 +1,10 @@
+{
+  "python-subtract-blackouts": {
+    "matchingCodeBlocks": 4,
+    "singleCodeBlockOnly": false
+  },
+  "sql-customer-orders": {
+    "matchingCodeBlocks": 1,
+    "singleCodeBlockOnly": true
+  }
+}

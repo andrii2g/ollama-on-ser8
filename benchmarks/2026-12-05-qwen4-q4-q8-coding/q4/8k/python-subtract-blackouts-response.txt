@@ -1,0 +1,174 @@
+```python
+def subtract_blackouts(availability, blackouts):
+    def normalize(pairs):
+        valid = [(s, e) for s, e in pairs if s < e]
+        if not valid:
+            return []
+        valid.sort()
+        merged = [list(valid[0])]
+        for s, e in valid[1:]:
+            if s <= merged[-1][1]:
+                merged[-1][1] = max(merged[-1][1], e)
+            else:
+                merged.append([s, e])
+        return [(s, e) for s, e in merged]
+
+    avail = normalize(availability)
+    black = normalize(blackouts)
+
+    result = []
+    i = j = 0
+    while i < len(avail):
+        a_start, a_end = avail[i]
+        cur_start = a_start
+        cur_end = a_end
+
+        while j < len(black) and black[j][0] < cur_end:
+            b_start, b_end = black[j]
+            if b_start >= cur_end:
+                break
+            if b_end <= cur_start:
+                j += 1
+                continue
+            if b_start > cur_start:
+                result.append((cur_start, min(b_start, cur_end)))
+            cur_start = max(cur_start, b_start)
+            cur_end = min(cur_end, b_end) if cur_end <= b_end else cur_end
+            # advance past this blackout
+            while j < len(black) and black[j][1] <= cur_end:
+                j += 1
+            # cur_end stays as the availability end unless blackout extends beyond
+            cur_end = a_end
+
+        if cur_start < a_end:
+            result.append((cur_start, a_end))
+        i += 1
+
+    return result
+```
+
+Wait, let me reconsider the logic more carefully. The inner loop handling is tricky. Let me rewrite with a cleaner approach.
+
+```python
+def subtract_blackouts(availability, blackouts):
+    def normalize(pairs):
+        valid = [(s, e) for s, e in pairs if s < e]
+        if not valid:
+            return []
+        valid.sort()
+        merged = [list(valid[0])]
+        for s, e in valid[1:]:
+            if s <= merged[-1][1]:
+                merged[-1][1] = max(merged[-1][1], e)
+            else:
+                merged.append([s, e])
+        return [(s, e) for s, e in merged]
+
+    avail = normalize(availability)
+    black = normalize(blackouts)
+
+    result = []
+    j = 0
+    for a_start, a_end in avail:
+        cur = a_start
+        while j < len(black) and black[j][0] < a_end:
+            b_start, b_end = black[j]
+            if b_start > cur:
+                result.append((cur, min(b_start, a_end)))
+            cur = max(cur, b_end)
+            j += 1
+        if cur < a_end:
+            result.append((cur, a_end))
+
+    return result
+```
+
+Hmm, but `j` is shared across all availability intervals. Since both lists are sorted and merged, and availability intervals are non-overlapping and sorted, this should work correctly — we never need to go back to earlier blackouts. Let me verify with a tricky case mentally... Actually, since availability intervals are sorted and non-overlapping, and blackouts are sorted and non-overlapping, the pointer `j` only moves forward, which is correct.
+
+But wait — what if a blackout spans across two availability intervals? The pointer `j` advances past it during the first availability interval, and it won't be reconsidered for the second. That's correct because the blackout extends beyond the first availability interval's end, so it can only affect the second interval from its start onward, and since blackouts are sorted, the next blackout will have a start >= the current one's end... Actually no, after merging, blackouts are non-overlapping, so the next blackout starts at or after the current one ends. If the current blackout extends beyond `a_end`, then `cur >= a_end` and we won't add anything for this interval. For the next availability interval, `j` has already advanced past this blackout, and the next blackout starts at or after this one ends, which is at or after `a_end`. But the next availability interval starts at or after `a_end`, so the next blackout (which starts at or after the current blackout's end, which is >= `a_end`) could still overlap with the next availability interval. The pointer `j` is correctly positioned.
+
+Actually wait, I need to double-check: after the inner while loop for a given availability interval, `j` points to the first blackout whose end is >= `a_end` (or whose start >= `a_end`). Since blackouts are sorted by start and non-overlapping, the next blackout at position `j` has start >= previous blackout's end. But we need `black[j][0] < a_end` for the next interval... Let me think again.
+
+After processing availability interval `(a_start, a_end)`, `j` has been advanced past all blackouts that overlap with it. The next blackout `black[j]` has `black[j][0] >= a_end` (since we only advance `j` when `black[j][0] < a_end`). For the next availability interval, its start is >= `a_end` (since availability intervals are sorted and non-overlapping). So `black[j][0] >= a_end` but the next availability interval starts at some `a_start' >= a_end`. If `black[j][0] < a_start'`, then the condition `black[j][0] < a_end'` will be true and it will be processed. If `black[j][0] >= a_start'`, it might still overlap. So the pointer is correctly positioned.
+
+This looks correct. Let me finalize:
+
+```python
+def subtract_blackouts(availability, blackouts):
+    def normalize(pairs):
+        valid = [(s, e) for s, e in pairs if s < e]
+        if not valid:
+            return []
+        valid.sort()
+        merged = [list(valid[0])]
+        for s, e in valid[1:]:
+            if s <= merged[-1][1]:
+                merged[-1][1] = max(merged[-1][1], e)
+            else:
+                merged.append([s, e])
+        return [(s, e) for s, e in merged]
+
+    avail = normalize(availability)
+    black = normalize(blackouts)
+
+    result = []
+    j = 0
+    for a_start, a_end in avail:
+        cur = a_start
+        while j < len(black) and black[j][0] < a_end:
+            b_start, b_end = black[j]
+            if b_start > cur:
+                result.append((cur, min(b_start, a_end)))
+            cur = max(cur, b_end)
+            j += 1
+        if cur < a_end:
+            result.append((cur, a_end))
+
+    return result
+```
+
+This is clean and correct. Let me trace through a few cases mentally:
+
+1. `availability = [(0,10)], blackouts = [(3,5)]` → avail=[(0,10)], black=[(3,5)]. cur=0, black[0]=(3,5), 3<10, 3>0 → append (0,3), cur=5, j=1. cur=5<10 → append (5,10). Result: [(0,3),(5,10)]. ✓
+
+2. `availability = [(0,10)], blackouts = [(0,10)]` → cur=0, black[0]=(0,10), 0<10, 0>0? No. cur=max(0,10)=10, j=1. cur=10<10? No. Result: []. ✓
+
+3. `availability = [(0,5),(5,10)], blackouts = [(3,7)]` → avail=[(0,5),(5,10)], black=[(3,7)]. First interval: cur=0, black[0]=(3,7), 3<5, 3>0 → append (0,3), cur=7, j=1. cur=7<5? No. Second interval: black[1] doesn't exist. cur=5<10 → append (5,10). Result: [(0,3),(5,10)]. ✓
+
+4. `availability = [(0,10)], blackouts = [(-5,3),(7,15)]` → avail=[(0,10)], black=[(-5,3),(7,15)]. cur=0, black[0]=(-5,3), -5<10, -5>0? No. cur=max(0,3)=3, j=1. black[1]=(7,15), 7<10, 7>3 → append (3,7), cur=15, j=2. cur=15<10? No. Result: [(3,7)]. ✓
+
+All good.
+
+```python
+def subtract_blackouts(availability, blackouts):
+    def normalize(pairs):
+        valid = [(s, e) for s, e in pairs if s < e]
+        if not valid:
+            return []
+        valid.sort()
+        merged = [list(valid[0])]
+        for s, e in valid[1:]:
+            if s <= merged[-1][1]:
+                merged[-1][1] = max(merged[-1][1], e)
+            else:
+                merged.append([s, e])
+        return [(s, e) for s, e in merged]
+
+    avail = normalize(availability)
+    black = normalize(blackouts)
+
+    result = []
+    j = 0
+    for a_start, a_end in avail:
+        cur = a_start
+        while j < len(black) and black[j][0] < a_end:
+            b_start, b_end = black[j]
+            if b_start > cur:
+                result.append((cur, min(b_start, a_end)))
+            cur = max(cur, b_end)
+            j += 1
+        if cur < a_end:
+            result.append((cur, a_end))
+
+    return result
+```

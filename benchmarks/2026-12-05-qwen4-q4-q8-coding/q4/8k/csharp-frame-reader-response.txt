@@ -1,0 +1,155 @@
+# Length-Prefixed Message Reader
+
+## Return and Exception Contract
+
+| Outcome | Behavior |
+|---|---|
+| **Success** | Returns the decoded UTF-8 string (possibly empty for a zero-length payload) |
+| **Payload > 1 MiB** | Throws `InvalidDataException` — *before* allocating the payload buffer |
+| **EOF before any bytes** | Throws `EndOfStreamException` |
+| **EOF inside a frame** | Throws `EndOfStreamException` |
+| **Invalid UTF-8** | Throws `InvalidDataException` |
+| **Cancellation** | Throws `OperationCanceledException` (propagated from the token) |
+| **Caller's stream** | Never disposed |
+
+## Implementation
+
+```csharp
+using System;
+using System.Buffers.Binary;
+using System.IO;
+using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
+
+public static class FramedMessageReader
+{
+    /// <summary>
+    /// Reads one length-prefixed UTF-8 message from <paramref name="stream"/>.
+    /// The wire format is: 4 bytes big-endian uint32 payload length, then that many
+    /// bytes of UTF-8 payload.
+    /// </summary>
+    /// <param name="stream">The network stream to read from. Not disposed by this method.</param>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    /// <returns>The decoded UTF-8 string (may be empty).</returns>
+    /// <exception cref="ArgumentNullException">
+    ///   <paramref name="stream"/> is null.
+    /// </exception>
+    /// <exception cref="EndOfStreamException">
+    ///   The stream ended before the full frame (header or payload) was received.
+    /// </exception>
+    /// <exception cref="InvalidDataException">
+    ///   The declared payload length exceeds 1 MiB, or the payload bytes are not
+    ///   valid UTF-8.
+    /// </exception>
+    /// <exception cref="OperationCanceledException">
+    ///   <paramref name="cancellationToken"/> was cancelled.
+    /// </exception>
+    public static async Task<string> ReadMessageAsync(
+        NetworkStream stream,
+        CancellationToken cancellationToken = default)
+    {
+        if (stream is null)
+            throw new ArgumentNullException(nameof(stream));
+
+        // ── 1. Read the 4-byte length header, tolerating partial reads ──────
+        Span<byte> header = stackalloc byte[4];
+        int headerFilled = 0;
+
+        while (headerFilled < 4)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+
+            int read = await stream.ReadAsync(
+                header.Slice(headerFilled, 4 - headerFilled),
+                cancellationToken).ConfigureAwait(false);
+
+            if (read == 0)
+            {
+                // EOF before or during the header
+                throw headerFilled == 0
+                    ? new EndOfStreamException(
+                        "The stream ended before any frame header was received.")
+                    : new EndOfStreamException(
+                        $"The stream ended after {headerFilled} of 4 header bytes.");
+            }
+
+            headerFilled += read;
+        }
+
+        // ── 2. Decode the big-endian uint32 length ─────────────────────────
+        uint payloadLength = BinaryPrimitives.ReadUInt32BigEndian(header);
+
+        // ── 3. Reject oversized payloads BEFORE allocating ──────────────────
+        const uint MaxPayloadBytes = 1u * 1024 * 1024; // 1 MiB
+        if (payloadLength > MaxPayloadBytes)
+        {
+            throw new InvalidDataException(
+                $"Declared payload length {payloadLength} exceeds the " +
+                $"{MaxPayloadBytes}-byte limit.");
+        }
+
+        // ── 4. Zero-length payload — fast path ─────────────────────────────
+        if (payloadLength == 0)
+            return string.Empty;
+
+        // ── 5. Read exactly payloadLength bytes, tolerating partial reads ───
+        byte[] buffer = new byte[payloadLength];
+        int totalRead = 0;
+
+        while (totalRead < (int)payloadLength)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+
+            int read = await stream.ReadAsync(
+                buffer.AsSpan(totalRead, (int)payloadLength - totalRead),
+                cancellationToken).ConfigureAwait(false);
+
+            if (read == 0)
+            {
+                throw new EndOfStreamException(
+                    $"The stream ended after {totalRead} of {payloadLength} " +
+                    $"payload bytes.");
+            }
+
+            totalRead += read;
+        }
+
+        // ── 6. Decode UTF-8, throwing on invalid sequences ─────────────────
+        //    Encoding.UTF8 (the default) has throwOnInvalidBytes: true,
+        //    so it throws DecoderFallbackException on malformed input.
+        //    We wrap it in InvalidDataException for a uniform contract.
+        try
+        {
+            return Encoding.UTF8.GetString(buffer, 0, (int)payloadLength);
+        }
+        catch (DecoderFallbackException ex)
+        {
+            throw new InvalidDataException(
+                "The payload bytes are not valid UTF-8.", ex);
+        }
+    }
+}
+```
+
+## Five Edge Cases Explained
+
+### 1. Partial reads at every boundary
+
+`NetworkStream.ReadAsync` is free to return *any* number of bytes from 1 up to the requested count — it is not guaranteed to fill the buffer. Both the header loop and the payload loop use a `while` accumulator that calls `ReadAsync` repeatedly until the expected number of bytes has arrived. This means the method works correctly whether the underlying transport delivers data in one burst, one byte at a time, or in arbitrary chunks. The `header.Slice(headerFilled, 4 - headerFilled)` call ensures we never read past the header into the payload region.
+
+### 2. EOF before a frame vs. EOF inside a frame
+
+Both cases throw `EndOfStreamException`, but with **distinct messages** that help diagnose the failure. If `ReadAsync` returns 0 when `headerFilled == 0`, the stream was already at EOF before any frame started. If it returns 0 mid-header or mid-payload, the message was truncated. Distinguishing these in the exception message (not the type) aids debugging without forcing callers to catch different exception types.
+
+### 3. Zero-length payload
+
+A length prefix of `0x00000000` is a valid frame. The method short-circuits after reading the header and returns `string.Empty` without allocating a buffer or entering the payload read loop. This avoids a pointless `new byte[0]` allocation and avoids calling `ReadAsync` (which on some stream implementations could block or return 0, creating ambiguity with EOF).
+
+### 4. Oversized payload rejection before allocation
+
+The length check (`payloadLength > MaxPayloadBytes`) happens **before** `new byte[payloadLength]`. A malicious or buggy peer could declare a length of `0xFFFFFFFF` (≈ 4 GiB). If we allocated first, we would either throw an `OutOfMemoryException` or trigger a large allocation that stresses the GC. By rejecting early, we throw a clean `InvalidDataException` with zero memory pressure. Note that `uint` is used for the length so the comparison is unsigned — a value like `0x80000000` (2 GiB) is correctly rejected even though it would be negative as a signed `int`.
+
+### 5. Invalid UTF-8 in the payload
+
+`Encoding.UTF8.GetString` uses the default `UTF8Encoding` instance, which has `throwOnInvalidBytes: true`. It throws `DecoderFallbackException` on malformed sequences (e.g., lone continuation bytes, overlong encodings, surrogate halves encoded in UTF-8). We catch that exception and wrap it in `InvalidDataException` so the caller's exception contract is uniform: all data-integrity problems surface as `InvalidDataException`, while transport-level problems surface as `EndOfStreamException`. The original exception is preserved as the `InnerException` for diagnostics.

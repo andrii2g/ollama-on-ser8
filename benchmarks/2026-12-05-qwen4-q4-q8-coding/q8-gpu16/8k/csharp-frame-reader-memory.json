@@ -1,0 +1,128 @@
+[
+  {
+    "elapsed_sec": 0,
+    "gpu_temperature_c": 47.0,
+    "available_gib": 12.80352783203125,
+    "total_gib": 59.76161193847656
+  },
+  {
+    "elapsed_sec": 0.0,
+    "gpu_temperature_c": 47.0,
+    "available_gib": 12.80356216430664,
+    "total_gib": 59.76161193847656
+  },
+  {
+    "elapsed_sec": 5.01,
+    "gpu_temperature_c": 45.0,
+    "available_gib": 11.808856964111328,
+    "total_gib": 59.76161193847656
+  },
+  {
+    "elapsed_sec": 10.03,
+    "gpu_temperature_c": 44.0,
+    "available_gib": 10.12282943725586,
+    "total_gib": 59.76161193847656
+  },
+  {
+    "elapsed_sec": 15.04,
+    "gpu_temperature_c": 45.0,
+    "available_gib": 8.873958587646484,
+    "total_gib": 59.76161193847656
+  },
+  {
+    "elapsed_sec": 20.04,
+    "gpu_temperature_c": 47.0,
+    "available_gib": 6.050922393798828,
+    "total_gib": 59.76161193847656
+  },
+  {
+    "elapsed_sec": 25.07,
+    "gpu_temperature_c": 49.0,
+    "available_gib": 5.031696319580078,
+    "total_gib": 59.76161193847656
+  },
+  {
+    "elapsed_sec": 30.07,
+    "gpu_temperature_c": 52.0,
+    "available_gib": 4.418560028076172,
+    "total_gib": 59.76161193847656
+  },
+  {
+    "elapsed_sec": 35.07,
+    "gpu_temperature_c": 51.0,
+    "available_gib": 4.031806945800781,
+    "total_gib": 59.76161193847656
+  },
+  {
+    "elapsed_sec": 40.08,
+    "gpu_temperature_c": 52.0,
+    "available_gib": 3.6294593811035156,
+    "total_gib": 59.76161193847656
+  },
+  {
+    "elapsed_sec": 45.09,
+    "gpu_temperature_c": 51.0,
+    "available_gib": 3.147228240966797,
+    "total_gib": 59.76161193847656
+  },
+  {
+    "elapsed_sec": 50.09,
+    "gpu_temperature_c": 53.0,
+    "available_gib": 2.783355712890625,
+    "total_gib": 59.76161193847656
+  },
+  {
+    "elapsed_sec": 55.09,
+    "gpu_temperature_c": 52.0,
+    "available_gib": 2.386058807373047,
+    "total_gib": 59.76161193847656
+  },
+  {
+    "elapsed_sec": 60.1,
+    "gpu_temperature_c": 53.0,
+    "available_gib": 2.1712722778320312,
+    "total_gib": 59.76161193847656
+  },
+  {
+    "elapsed_sec": 65.12,
+    "gpu_temperature_c": 54.0,
+    "available_gib": 1.9709281921386719,
+    "total_gib": 59.76161193847656
+  },
+  {
+    "elapsed_sec": 70.14,
+    "gpu_temperature_c": 53.0,
+    "available_gib": 1.7735137939453125,
+    "total_gib": 59.76161193847656
+  },
+  {
+    "elapsed_sec": 75.15,
+    "gpu_temperature_c": 53.0,
+    "available_gib": 1.7139129638671875,
+    "total_gib": 59.76161193847656
+  },
+  {
+    "elapsed_sec": 80.15,
+    "gpu_temperature_c": 55.0,
+    "available_gib": 1.5690040588378906,
+    "total_gib": 59.76161193847656
+  },
+  {
+    "elapsed_sec": 85.16,
+    "gpu_temperature_c": 56.0,
+    "available_gib": 1.5936241149902344,
+    "total_gib": 59.76161193847656
+  },
+  {
+    "elapsed_sec": 90.17,
+    "gpu_temperature_c": 54.0,
+    "available_gib": 1.4884109497070312,
+    "total_gib": 59.76161193847656
+  },
+  {
+    "elapsed_sec": 95.18,
+    "gpu_temperature_c": 55.0,
+    "available_gib": 1.4021873474121094,
+    "total_gib": 59.76161193847656
+  }
+]

@@ -1,0 +1,63 @@
+[q4] 2026-12-05T21:19:12.0840000+02:00
+-c 8192 --spec-type draft-mtp --spec-draft-n-max 2 --load-mode mmap --cache-type-k f16 --cache-type-v f16 --flash-attn auto
+llama_prepare_model_devices: using device Vulkan0 (AMD Radeon 780M Graphics) (unknown id) - 32959 MiB free
+add: tensor per_layer_token_embd.weight (size = 13428 MiB) lazy read enabled
+load_tensors: offloaded 42/42 layers to GPU
+load_tensors:   CPU_Mapped model buffer size =   272.81 MiB
+load_tensors:      Vulkan0 model buffer size = 20695.50 MiB
+load_tensors:   CPU_Mapped model buffer size = 13428.04 MiB
+[q8] 2026-12-05T21:23:18.5840000+02:00
+-c 8192 --spec-type draft-mtp --spec-draft-n-max 2 --load-mode mmap --cache-type-k f16 --cache-type-v f16 --flash-attn auto
+common_params_fit_impl:   - Vulkan0 (AMD Radeon 780M Graphics): 42 layers (10 overflowing),  30974 MiB used,   1983 MiB free
+llama_prepare_model_devices: using device Vulkan0 (AMD Radeon 780M Graphics) (unknown id) - 32959 MiB free
+add: tensor per_layer_token_embd.weight (size = 20752 MiB) lazy read enabled
+load_tensors: offloaded 42/42 layers to GPU
+load_tensors:   CPU_Mapped model buffer size =     2.01 MiB
+load_tensors:   CPU_Mapped model buffer size =   272.00 MiB
+load_tensors:   CPU_Mapped model buffer size =  3808.00 MiB
+load_tensors:   CPU_Mapped model buffer size =  2176.00 MiB
+load_tensors:   CPU_Mapped model buffer size =     4.00 MiB
+load_tensors:   CPU_Mapped model buffer size =  1536.00 MiB
+load_tensors:   CPU_Mapped model buffer size =   515.31 MiB
+load_tensors:      Vulkan0 model buffer size = 30328.77 MiB
+load_tensors:   CPU_Mapped model buffer size = 20752.42 MiB
+[q8-gpu16] 2026-12-05T21:26:59.4010000+02:00
+-c 8192 --spec-type draft-mtp --spec-draft-n-max 2 --load-mode mmap --cache-type-k f16 --cache-type-v f16 --flash-attn auto -ngl 16
+llama_prepare_model_devices: using device Vulkan0 (AMD Radeon 780M Graphics) (unknown id) - 32959 MiB free
+add: tensor per_layer_token_embd.weight (size = 20752 MiB) lazy read enabled
+load_tensors: offloaded 16/42 layers to GPU
+load_tensors:   CPU_Mapped model buffer size =   175.39 MiB
+load_tensors:   CPU_Mapped model buffer size =     8.89 MiB
+load_tensors:   CPU_Mapped model buffer size =    42.12 MiB
+load_tensors:   CPU_Mapped model buffer size = 14144.00 MiB
+load_tensors:   CPU_Mapped model buffer size =  7072.00 MiB
+load_tensors:   CPU_Mapped model buffer size =   114.00 MiB
+load_tensors:   CPU_Mapped model buffer size =     6.00 MiB
+load_tensors:   CPU_Mapped model buffer size =   756.00 MiB
+load_tensors:   CPU_Mapped model buffer size =   480.00 MiB
+load_tensors:   CPU_Mapped model buffer size =   288.00 MiB
+load_tensors:   CPU_Mapped model buffer size =    52.00 MiB
+load_tensors:   CPU_Mapped model buffer size =   204.00 MiB
+load_tensors:   CPU_Mapped model buffer size =     8.00 MiB
+load_tensors:   CPU_Mapped model buffer size =    48.00 MiB
+load_tensors:   CPU_Mapped model buffer size =   515.31 MiB
+load_tensors:      Vulkan0 model buffer size = 14728.37 MiB
+load_tensors:   CPU_Mapped model buffer size = 20752.42 MiB
+[q8-gpu8] 2026-12-05T21:29:53.3730000+02:00
+-c 8192 --spec-type draft-mtp --spec-draft-n-max 2 --load-mode mmap --cache-type-k f16 --cache-type-v f16 --flash-attn auto -ngl 8
+llama_prepare_model_devices: using device Vulkan0 (AMD Radeon 780M Graphics) (unknown id) - 32959 MiB free
+add: tensor per_layer_token_embd.weight (size = 20752 MiB) lazy read enabled
+load_tensors: offloaded 8/42 layers to GPU
+load_tensors:   CPU_Mapped model buffer size =   241.93 MiB
+load_tensors:   CPU_Mapped model buffer size =    42.12 MiB
+load_tensors:   CPU_Mapped model buffer size = 18496.00 MiB
+load_tensors:   CPU_Mapped model buffer size =  9248.00 MiB
+load_tensors:   CPU_Mapped model buffer size =   168.00 MiB
+load_tensors:   CPU_Mapped model buffer size =  1044.00 MiB
+load_tensors:   CPU_Mapped model buffer size =   576.00 MiB
+load_tensors:   CPU_Mapped model buffer size =   444.00 MiB
+load_tensors:   CPU_Mapped model buffer size =   276.00 MiB
+load_tensors:   CPU_Mapped model buffer size =    48.00 MiB
+load_tensors:   CPU_Mapped model buffer size =   515.31 MiB
+load_tensors:      Vulkan0 model buffer size =  7542.72 MiB
+load_tensors:   CPU_Mapped model buffer size = 20752.42 MiB
