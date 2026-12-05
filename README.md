@@ -42,9 +42,9 @@ The 8K through 64K runs used the default `f16` (16-bit floating-point) cache. At
 
 ### Q4 and Q8 weights at 8K
 
-The Q4 model generated 21.45–23.68 tok/s with 42 of 42 layers on Vulkan. The `jetelain/Qwen4-35B-A3B:q8` model generated 8.70–9.99 tok/s with eight layers on Vulkan. The Q8 attempts with automatic placement and a 16-layer cap hit the RAM guard. Both completed runs used an `f16` KV cache.
+The Q4 model generated 21.45–23.68 tok/s with 42 of 42 layers on Vulkan. The `jetelain/Qwen4-35B-A3B:q8` retest completed all three coding prompts at 8.69–10.05 tok/s with `num_ctx=8192`, `num_gpu=8` and an `f16` KV cache. With Chrome closed, the eight-layer retest started with more available RAM and automatic placement still hit the RAM guard during warm-up. The earlier 16-layer attempt reached the guard during C#.
 
-Q8 passed all 10 Python checks and finished that task in 31 seconds. Q4 passed seven checks and took 100 seconds to produce a longer answer. Both passed the SQL checks and failed the C# compile check. [Q4 and Q8 coding comparison](benchmarks/2026-12-05-qwen4-q4-q8-coding/README.md)
+Q8 passed all 10 Python checks and finished that task in 31 seconds. Q4 passed seven checks and took 100 seconds to produce a longer answer. Both passed the SQL checks and failed the C# compile check. [Original Q4 and Q8 comparison](benchmarks/2026-12-05-qwen4-q4-q8-coding/README.md) · [Q8 retest](benchmarks/2026-12-05-qwen4-q4-q8-coding/README.md#q8-retest-after-closing-chrome)
 
 ## Qwen 4 coding settings
 

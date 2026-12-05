@@ -1,0 +1,25 @@
+```sql
+SELECT
+  c.customer_id,
+  COALESCE(SUM(CASE WHEN o.status = 'completed'
+                     AND o.ordered_at >= '2025-01-01 00:00:00'
+                     AND o.ordered_at <  '2026-01-01 00:00:00'
+               THEN 1 END), 0) AS completed_count,
+  COALESCE(SUM(CASE WHEN o.status = 'completed'
+                     AND o.ordered_at >= '2025-01-01 00:00:00'
+                     AND o.ordered_at <  '2026-01-01 00:00:00'
+               THEN o.total_cents END), 0) AS completed_total_cents,
+  (SELECT o2.order_id
+     FROM orders o2
+    WHERE o2.customer_id = c.customer_id
+      AND o2.status = 'completed'
+      AND o2.ordered_at >= '2025-01-01 00:00:00'
+      AND o2.ordered_at <  '2026-01-01 00:00:00'
+    ORDER BY o2.ordered_at DESC, o2.order_id DESC
+    LIMIT 1) AS latest_order_id
+FROM customers c
+LEFT JOIN orders o
+  ON o.customer_id = c.customer_id
+GROUP BY c.customer_id
+ORDER BY c.customer_id ASC;
+```

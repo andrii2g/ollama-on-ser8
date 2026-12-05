@@ -1,0 +1,24 @@
+{
+  "model": "jetelain/Qwen4-35B-A3B:q8",
+  "think": false,
+  "stream": true,
+  "keep_alive": "15m",
+  "prompt": "Implement a C# async method that reads one length-prefixed UTF-8 message from\r\na NetworkStream. The prefix is an unsigned 32-bit big-endian byte length.\r\nReject payloads larger than 1 MiB before allocating them. Handle partial reads,\r\nEOF before a frame, EOF inside a frame, zero-length payloads, invalid UTF-8,\r\nand cancellation. Do not dispose the caller's stream. State the method's\r\nreturn and exception contract, provide the code, and explain five edge cases.",
+  "options": {
+    "num_gpu": 8,
+    "num_thread": 6,
+    "num_batch": 256,
+    "draft_num_predict": 2,
+    "seed": 42,
+    "temperature": 0,
+    "top_k": 40,
+    "top_p": 0.9,
+    "min_p": 0.0,
+    "repeat_last_n": 64,
+    "repeat_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "frequency_penalty": 0.0,
+    "num_ctx": 8192,
+    "num_predict": 3072
+  }
+}

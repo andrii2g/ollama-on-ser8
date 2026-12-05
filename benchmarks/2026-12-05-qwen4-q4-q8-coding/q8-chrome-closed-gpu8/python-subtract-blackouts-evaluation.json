@@ -1,0 +1,47 @@
+{
+  "mode": "python",
+  "passed": 10,
+  "total": 10,
+  "checks": [
+    {
+      "name": "empty",
+      "passed": true
+    },
+    {
+      "name": "ignore_invalid",
+      "passed": true
+    },
+    {
+      "name": "merge_touching",
+      "passed": true
+    },
+    {
+      "name": "split_and_trim",
+      "passed": true
+    },
+    {
+      "name": "all_removed",
+      "passed": true
+    },
+    {
+      "name": "edge_touches",
+      "passed": true
+    },
+    {
+      "name": "gaps_survive",
+      "passed": true
+    },
+    {
+      "name": "negative_and_duplicate",
+      "passed": true
+    },
+    {
+      "name": "large_boundaries",
+      "passed": true
+    },
+    {
+      "name": "96_seeded_cases",
+      "passed": true
+    }
+  ]
+}

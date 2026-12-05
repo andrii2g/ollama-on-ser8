@@ -28,3 +28,17 @@ For Python and SQL, the final fenced implementation was used for functional grad
 The guard cancels a request after 30 seconds below 2 GiB of available system RAM. The runner used `mmap` and confirmed on-demand reads of the embedding table in every attempt. GPU allocation comes from Ollama's placement endpoint and uses the SER8's shared RAM. The process unloaded each model when its run ended. [Runner log](runner-evidence.txt) · [Q4 timings](q4/summary.json) · [Q8 automatic attempt](q8/summary.json) · [Q8 16-layer attempt](q8-gpu16/summary.json) · [Q8 8-layer timings](q8-gpu8/summary.json)
 
 Q4 generated 2.4–2.6 times as fast across the three measured tasks. Q8 passed the Python task that Q4 missed. Both passed SQL and both failed C# compilation. These results compare the two packages at the GPU placements that completed on this SER8.
+
+## Q8 retest after closing Chrome
+
+The automatic-placement retry sent the exact original 8K warm-up request. It started with 48.25 GiB available, up from 46.86 GiB in the original run. Ollama again assigned 42 of 42 layers to Vulkan and logged a 30,328.77 MiB Vulkan model buffer. Available system RAM fell to 0.08 GiB and the guard canceled warm-up after 160.00 seconds, before the first token. In the original attempt, the lowest reading was 0.17 GiB. [Automatic retry summary](q8-chrome-closed-auto/summary.json) · [RAM samples](q8-chrome-closed-auto/8k/smoke-memory.json)
+
+The eight-layer retest matched the original Q8 package and request settings. It ran warm-up, SQL, Python and C# in the same order with an 8,192-token context, `f16` KV cache and MTP draft 2. Vulkan offloaded 8 of 42 layers and Ollama reported 7.70 GiB of GPU allocation. Available system RAM started at 50.50 GiB and reached a low of 7.29 GiB, compared with 47.91 GiB and 5.58 GiB in the original eight-layer run. [Eight-layer retest summary](q8-chrome-closed-gpu8/summary.json) · [C# RAM samples](q8-chrome-closed-gpu8/8k/csharp-frame-reader-memory.json)
+
+| Task | First answer | Generation | Total | Correctness |
+|---|---:|---:|---:|---|
+| SQLite customer totals | 11.59 s | 9.41 tok/s | 48.77 s | [7/7 checks](q8-chrome-closed-gpu8/sql-customer-orders-evaluation.json) |
+| Python interval subtraction | 7.24 s | 10.05 tok/s | 31.02 s | [10/10 checks](q8-chrome-closed-gpu8/python-subtract-blackouts-evaluation.json) |
+| C# frame reader | 6.00 s | 8.69 tok/s | 208.51 s | [Compilation failed](q8-chrome-closed-gpu8/csharp-frame-reader-standard-imports.json) |
+
+All three responses completed and matched the original Q8 generated text exactly. The graders reproduced the original Python and SQL scores. C# compilation failed on the missing `NetworkStream` import and still failed after adding common imports because one `ReadAsync` call passed `Span<byte>` where `Memory<byte>` was required. That blocked the 11 behavior checks. [Response hashes](q8-chrome-closed-gpu8/response-comparison.json) · [C# compile diagnostics as submitted](q8-chrome-closed-gpu8/csharp-frame-reader-as-submitted.json)

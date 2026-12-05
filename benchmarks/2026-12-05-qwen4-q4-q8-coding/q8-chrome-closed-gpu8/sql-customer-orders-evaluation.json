@@ -1,0 +1,35 @@
+{
+  "mode": "sql",
+  "passed": 7,
+  "total": 7,
+  "checks": [
+    {
+      "name": "empty_database",
+      "passed": true
+    },
+    {
+      "name": "customers_without_orders",
+      "passed": true
+    },
+    {
+      "name": "only_completed",
+      "passed": true
+    },
+    {
+      "name": "year_boundaries",
+      "passed": true
+    },
+    {
+      "name": "timestamp_and_id_ties",
+      "passed": true
+    },
+    {
+      "name": "per_customer_totals",
+      "passed": true
+    },
+    {
+      "name": "20_seeded_datasets",
+      "passed": true
+    }
+  ]
+}

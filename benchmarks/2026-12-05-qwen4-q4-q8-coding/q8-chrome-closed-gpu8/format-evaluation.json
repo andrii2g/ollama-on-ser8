@@ -1,0 +1,14 @@
+{
+  "sql-customer-orders": {
+    "matchingCodeBlocks": 1,
+    "singleCodeBlockOnly": true
+  },
+  "python-subtract-blackouts": {
+    "matchingCodeBlocks": 1,
+    "singleCodeBlockOnly": true
+  },
+  "csharp-frame-reader": {
+    "matchingCodeBlocks": 1,
+    "singleCodeBlockOnly": false
+  }
+}

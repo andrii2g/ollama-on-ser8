@@ -1,0 +1,109 @@
+{
+  "suite": "qwen4-q4-q8-coding",
+  "model_name": "jetelain/Qwen4-35B-A3B:q8",
+  "started_utc": "2026-12-05T20:28:31.356595+00:00",
+  "ollama_port": 11434,
+  "runtime_options": {
+    "num_thread": 6,
+    "num_batch": 256,
+    "draft_num_predict": 2,
+    "seed": 42,
+    "temperature": 0,
+    "top_k": 40,
+    "top_p": 0.9,
+    "min_p": 0.0,
+    "repeat_last_n": 64,
+    "repeat_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "frequency_penalty": 0.0,
+    "num_ctx": 8192,
+    "num_predict": 3072
+  },
+  "think": false,
+  "max_seconds": 600,
+  "max_gpu_temp_c": 95.0,
+  "prompts": [
+    "csharp-frame-reader"
+  ],
+  "results": [
+    {
+      "wall_sec": 159.99594459985383,
+      "time_to_first_token_sec": null,
+      "minimum_available_gib": 0.0811004638671875,
+      "maximum_gpu_temperature_c": 37.0,
+      "error": "available RAM below 2 GiB for 30 seconds",
+      "first_thinking_token_sec": null,
+      "thinking_character_count": 0,
+      "thinking_chunk_count": 0,
+      "profile": "8k",
+      "case": "smoke",
+      "think": false,
+      "requested_context": 8192,
+      "applied_context": null,
+      "loaded_bytes": null,
+      "gpu_bytes": null,
+      "draft_num_predict": 2,
+      "output_limit": 16
+    }
+  ],
+  "ollama": "0.40.21",
+  "model": {
+    "name": "jetelain/Qwen4-35B-A3B:q8",
+    "model": "jetelain/Qwen4-35B-A3B:q8",
+    "modified_at": "2026-12-05T21:18:51.9547814+02:00",
+    "size": 63193491359,
+    "digest": "5f8b8069a1c740a992be034f5ad6a84e66ea42cbd4d0a9712bf00e8a63f446a0",
+    "details": {
+      "parent_model": "Qwen4-35B-A3B-UD-Q8_K_XL-00001-of-00002.gguf",
+      "format": "gguf",
+      "family": "qwen4exp",
+      "families": [
+        "qwen4exp"
+      ],
+      "parameter_size": "56.4B",
+      "quantization_level": "Q8_0",
+      "context_length": 1048576,
+      "embedding_length": 2048,
+      "runner": "llamacpp"
+    },
+    "capabilities": [
+      "completion",
+      "vision",
+      "tools",
+      "thinking"
+    ]
+  },
+  "loaded_at_start": [],
+  "memory_before": {
+    "available_gib": 48.24879455566406,
+    "total_gib": 59.76161193847656
+  },
+  "error": "smoke: available RAM below 2 GiB for 30 seconds",
+  "failed_case": "smoke",
+  "log_evidence": {
+    "available": true,
+    "scope": "log data appended during the run",
+    "gpu_layers": [
+      "42/42"
+    ],
+    "vulkan": [
+      "Vulkan",
+      "vulkan",
+      "Vulkan0"
+    ],
+    "vulkan_buffers": [
+      "Vulkan0 model buffer size = 30328.77 MiB"
+    ],
+    "draft": [
+      "draft-mtp"
+    ],
+    "runner_flags": [
+      "--spec-type draft-mtp",
+      "--spec-draft-n-max 2",
+      "--cache-type-k f16",
+      "--cache-type-v f16",
+      "--flash-attn auto"
+    ]
+  },
+  "finished_utc": "2026-12-05T20:31:11.687447+00:00"
+}

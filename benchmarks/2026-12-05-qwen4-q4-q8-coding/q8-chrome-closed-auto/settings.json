@@ -1,0 +1,60 @@
+{
+  "suite": "qwen4-q4-q8-coding",
+  "model_name": "jetelain/Qwen4-35B-A3B:q8",
+  "started_utc": "2026-12-05T20:28:31.356595+00:00",
+  "ollama_port": 11434,
+  "runtime_options": {
+    "num_thread": 6,
+    "num_batch": 256,
+    "draft_num_predict": 2,
+    "seed": 42,
+    "temperature": 0,
+    "top_k": 40,
+    "top_p": 0.9,
+    "min_p": 0.0,
+    "repeat_last_n": 64,
+    "repeat_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "frequency_penalty": 0.0,
+    "num_ctx": 8192,
+    "num_predict": 3072
+  },
+  "think": false,
+  "max_seconds": 600,
+  "max_gpu_temp_c": 95.0,
+  "prompts": [
+    "csharp-frame-reader"
+  ],
+  "ollama": "0.40.21",
+  "model": {
+    "name": "jetelain/Qwen4-35B-A3B:q8",
+    "model": "jetelain/Qwen4-35B-A3B:q8",
+    "modified_at": "2026-12-05T21:18:51.9547814+02:00",
+    "size": 63193491359,
+    "digest": "5f8b8069a1c740a992be034f5ad6a84e66ea42cbd4d0a9712bf00e8a63f446a0",
+    "details": {
+      "parent_model": "Qwen4-35B-A3B-UD-Q8_K_XL-00001-of-00002.gguf",
+      "format": "gguf",
+      "family": "qwen4exp",
+      "families": [
+        "qwen4exp"
+      ],
+      "parameter_size": "56.4B",
+      "quantization_level": "Q8_0",
+      "context_length": 1048576,
+      "embedding_length": 2048,
+      "runner": "llamacpp"
+    },
+    "capabilities": [
+      "completion",
+      "vision",
+      "tools",
+      "thinking"
+    ]
+  },
+  "loaded_at_start": [],
+  "memory_before": {
+    "available_gib": 48.24879455566406,
+    "total_gib": 59.76161193847656
+  }
+}

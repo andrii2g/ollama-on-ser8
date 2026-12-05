@@ -1,0 +1,22 @@
+{
+  "smoke": {
+    "same_request": true,
+    "same_generated_text": true,
+    "generated_text_sha256": "c2e3ac47f4a325469c1a2d5f117e463ec943c721986d5d9f09ac4540b7d80526"
+  },
+  "sql-customer-orders": {
+    "same_request": true,
+    "same_generated_text": true,
+    "generated_text_sha256": "edf5e115668d1c5bfcaf1364c59076f65f74cbfe65e5d4390ea9608493a7aecb"
+  },
+  "python-subtract-blackouts": {
+    "same_request": true,
+    "same_generated_text": true,
+    "generated_text_sha256": "6cf4d4f7bdfd78db6444c5a8a53641d766d13f83cc18d97871e5c522f7c2948d"
+  },
+  "csharp-frame-reader": {
+    "same_request": true,
+    "same_generated_text": true,
+    "generated_text_sha256": "b0db8b1de89c78074c25434f9daac1aaf0a8c18aed4a81ccd4d8a3b9d2839120"
+  }
+}

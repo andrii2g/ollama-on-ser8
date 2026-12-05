@@ -1,0 +1,32 @@
+```python
+def subtract_blackouts(availability, blackouts):
+    def normalize(intervals):
+        valid = [(s, e) for s, e in intervals if s < e]
+        valid.sort()
+        merged = []
+        for s, e in valid:
+            if merged and s <= merged[-1][1]:
+                merged[-1] = (merged[-1][0], max(merged[-1][1], e))
+            else:
+                merged.append((s, e))
+        return merged
+
+    avail = normalize(availability)
+    black = normalize(blackouts)
+
+    result = []
+    for a_s, a_e in avail:
+        current = a_s
+        for b_s, b_e in black:
+            if b_e <= current:
+                continue
+            if b_s >= a_e:
+                break
+            if b_s > current:
+                result.append((current, b_s))
+            current = max(current, b_e)
+        if current < a_e:
+            result.append((current, a_e))
+
+    return result
+```
