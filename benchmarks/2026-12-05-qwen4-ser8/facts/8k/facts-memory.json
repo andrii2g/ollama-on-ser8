@@ -1,0 +1,14 @@
+[
+  {
+    "elapsed_sec": 0,
+    "gpu_temperature_c": 52.0,
+    "available_gib": 8.421554565429688,
+    "total_gib": 59.76161193847656
+  },
+  {
+    "elapsed_sec": 0.0,
+    "gpu_temperature_c": 52.0,
+    "available_gib": 8.421554565429688,
+    "total_gib": 59.76161193847656
+  }
+]

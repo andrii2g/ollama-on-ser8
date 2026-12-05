@@ -1,0 +1,21 @@
+### Timeline
+*   **09:05**: A cache configuration change was deployed, setting all product keys to expire at 09:15.
+*   **09:15**: Cache entries expired. Request rate remained constant at 120 requests/second. Database reads increased from 40 to 960 queries/second. Application CPU remained below 55 percent. The connection pool reached its limit of 100 connections. Request p95 latency increased from 180 milliseconds to 4.8 seconds.
+*   **09:15–09:22**: 840 requests returned HTTP 503 errors.
+*   **09:18**: The on-call engineer rolled back the configuration change. This action did not restore the already expired cache entries.
+*   **09:22**: A controlled cache warm-up completed. Request p95 latency returned to 190 milliseconds.
+
+### Confirmed Cause
+*   **Synchronized Expiration**: The configuration change caused all product keys to expire simultaneously at 09:15.
+*   **Duplicate Loads**: Logs confirmed many concurrent loads for the same 20 product IDs, indicating that multiple requests triggered database queries for the same data simultaneously.
+*   **Amplification Mechanism**: The combination of synchronized expiration and duplicate loads caused database reads to spike from 40 to 960 queries/second, exhausting the 100-connection pool and causing latency spikes and HTTP 503 errors.
+
+### Contributing Factors
+*   **Lack of Request Coalescing**: The system allowed multiple concurrent requests for the same key to hit the database instead of sharing a single load.
+*   **Lack of TTL Jitter**: All keys had identical expiration times, leading to synchronized expiration.
+*   **Connection Pool Limit**: The pool limit of 100 connections was insufficient to handle the spike in database queries (960 queries/second), leading to request queuing and timeouts.
+*   **Hypothesis (Unconfirmed)**: Network packet loss was suggested as a potential factor but was not measured or confirmed.
+
+### Actions
+1.  **Mira (Due Tuesday)**: Implement per-key request coalescing.
+    *   *Rationale*: This addresses the "duplicate loads" confirmed in the logs by ensuring that only one request per key triggers

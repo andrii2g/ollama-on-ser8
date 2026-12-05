@@ -1,0 +1,16 @@
+{
+  "model": "qwen4:35b-a3b-q4_K_M",
+  "think": false,
+  "stream": true,
+  "keep_alive": "15m",
+  "prompt": "Write a detailed technical explanation of how a relational database executes\r\na SELECT query. Cover parsing, query planning, indexes, joins, sorting,\r\ntransactions, and returning results. Use several paragraphs and examples.",
+  "options": {
+    "num_thread": 6,
+    "num_batch": 256,
+    "seed": 42,
+    "temperature": 0,
+    "draft_num_predict": 0,
+    "num_ctx": 8192,
+    "num_predict": 512
+  }
+}

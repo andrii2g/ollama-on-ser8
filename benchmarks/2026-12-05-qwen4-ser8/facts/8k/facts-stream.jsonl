@@ -1,0 +1,61 @@
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:53.355785Z", "response": "{", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:53.5817446Z", "response": "\n  \"", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:53.5817446Z", "response": "failed", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:53.5817446Z", "response": "_requests", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:53.687848Z", "response": "\":", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:53.7920698Z", "response": " 8", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:53.7920698Z", "response": "4", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:53.7920698Z", "response": "0", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:53.8959048Z", "response": ",", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:54.0021978Z", "response": "\n  \"", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:54.0021978Z", "response": "affected", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:54.0021978Z", "response": "_product", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:54.1032473Z", "response": "_ids", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:54.1105664Z", "response": "\":", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:54.2161634Z", "response": " 2", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:54.2161634Z", "response": "0", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:54.2161634Z", "response": ",", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:54.3187106Z", "response": "\n  \"", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:54.4135299Z", "response": "packet", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:54.4225677Z", "response": "_loss", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:54.4225677Z", "response": "_conf", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:54.5256687Z", "response": "irmed", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:54.5256687Z", "response": "\":", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:54.5256687Z", "response": " false", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:54.6319491Z", "response": ",", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:54.7304817Z", "response": "\n  \"", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:54.7364699Z", "response": "data", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:54.7364699Z", "response": "_loss", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:54.8415966Z", "response": "_conf", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:54.8430556Z", "response": "irmed", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:54.9462864Z", "response": "\":", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:54.9462864Z", "response": " false", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:55.0470686Z", "response": ",", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:55.149318Z", "response": "\n  \"", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:55.149318Z", "response": "co", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:55.149318Z", "response": "ales", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:55.2528329Z", "response": "cing", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:55.2638988Z", "response": "_owner", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:55.3662114Z", "response": "\":", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:55.3744565Z", "response": " \"", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:55.3744565Z", "response": "M", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:55.4822338Z", "response": "ira", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:55.4822338Z", "response": "\",", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:55.5848846Z", "response": "\n  \"", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:55.5848846Z", "response": "j", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:55.6818098Z", "response": "itter", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:55.6940259Z", "response": "_owner", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:55.6940259Z", "response": "\":", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:55.792852Z", "response": " \"", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:55.7971886Z", "response": "O", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:55.7971886Z", "response": "leh", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:55.9055495Z", "response": "\",", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:56.0102062Z", "response": "\n  \"", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:56.0102062Z", "response": "changes", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:56.0102062Z", "response": "_load", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:56.121879Z", "response": "_test", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:56.121879Z", "response": "ed", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:56.121879Z", "response": "\":", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:56.2194635Z", "response": " false", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:56.2277181Z", "response": "\n}", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T14:56:56.3325559Z", "response": "", "done": true, "done_reason": "stop", "context": [248045, 8678, 198, 24342, 286, 4879, 369, 716, 310, 974, 13, 248046, 198, 248045, 846, 198, 28014, 12688, 494, 411, 42140, 1830, 13, 3301, 25835, 799, 4566, 1576, 440, 6681, 1439, 6679, 25, 198, 15618, 35985, 318, 11326, 681, 11164, 9548, 7824, 318, 11326, 681, 9849, 10868, 15586, 8174, 318, 5925, 681, 198, 673, 10868, 15586, 8174, 318, 5925, 681, 1027, 3703, 5933, 28080, 318, 889, 681, 81480, 28080, 318, 889, 681, 198, 18778, 12055, 4306, 290, 318, 5925, 553, 198, 10053, 25, 2332, 220, 15, 24, 25, 16, 20, 20808, 6297, 30653, 8613, 21814, 20269, 364, 279, 1788, 198, 17, 15, 1918, 27437, 13, 26260, 220, 15, 24, 25, 16, 20, 321, 220, 15, 24, 25, 17, 17, 11, 220, 23, 19, 15, 7154, 5743, 9830, 220, 20, 15, 18, 13, 2532, 557, 874, 198, 39673, 795, 4557, 13, 7884, 9849, 4557, 557, 11488, 694, 524, 16384, 13, 184645, 668, 198, 698, 791, 15697, 1622, 1027, 3703, 5933, 539, 7348, 13, 173817, 668, 18553, 75843, 81480, 539, 7670, 13, 198, 20003, 4203, 1325, 2706, 6813, 1518, 22449, 26, 1782, 6813, 599, 524, 6716, 3482, 13, 198, 5236, 524, 2830, 29611, 11, 70703, 66814, 11, 466, 4799, 6679, 13, 248046, 198, 248045, 74455, 198, 248068, 248069, 90, 198, 220, 328, 15618, 35985, 763, 220, 23, 19, 15, 11, 198, 220, 328, 30039, 9548, 7824, 763, 220, 17, 15, 11, 198, 220, 328, 24043, 10868, 15586, 8174, 763, 867, 11, 198, 220, 328, 673, 10868, 15586, 8174, 763, 867, 11, 198, 220, 328, 981, 3703, 5933, 28080, 763, 328, 44, 8565, 487, 198, 220, 328, 73, 3143, 28080, 763, 328, 46, 71282, 487, 198, 220, 328, 18778, 12055, 4306, 290, 763, 867, 198, 92], "total_duration": 4700230900, "load_duration": 4212200, "prompt_eval_count": 206, "prompt_eval_cached_count": 0, "prompt_eval_duration": 1694764000, "eval_count": 78, "eval_duration": 2976933000}

@@ -1,0 +1,22 @@
+{
+  "SDK": "10.0.404",
+  "Target": "net10.0",
+  "Source": "8k/csharp-off-response.txt",
+  "Checks": [
+    {
+      "Check": "as-written",
+      "ExitCode": 1,
+      "Diagnostics": [
+        "ModelResponse.cs(32,9): error CS0246: The type or namespace name 'NetworkStream' could not be found (are you missing a using directive or an assembly reference?)"
+      ]
+    },
+    {
+      "Check": "with-sockets-import",
+      "ExitCode": 1,
+      "Diagnostics": [
+        "ModelResponse.cs(47,17): error CS1503: Argument 1: cannot convert from 'System.Span<byte>' to 'System.Memory<byte>'",
+        "ModelResponse.cs(88,17): error CS1503: Argument 1: cannot convert from 'System.Span<byte>' to 'System.Memory<byte>'"
+      ]
+    }
+  ]
+}

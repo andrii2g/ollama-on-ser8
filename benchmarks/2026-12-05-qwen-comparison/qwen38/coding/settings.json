@@ -1,0 +1,50 @@
+{
+  "suite": "thinking",
+  "started_utc": "2026-12-05T16:19:41.221498+00:00",
+  "ollama": "0.40.21",
+  "model": {
+    "name": "qwen3.8:27b-mtp-q4_K_M",
+    "model": "qwen3.8:27b-mtp-q4_K_M",
+    "modified_at": "2026-12-05T18:13:30.3141452+02:00",
+    "size": 17741872154,
+    "digest": "22130167c4c20e20c7b71454612966ca8e8171e9b3cc8ab6ce8aa6cbfec79643",
+    "details": {
+      "parent_model": "qwen3.8:27b-q4_K_M",
+      "format": "gguf",
+      "family": "qwen35",
+      "families": [
+        "qwen35"
+      ],
+      "parameter_size": "27.3B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 262144,
+      "embedding_length": 5120,
+      "runner": "ggml"
+    },
+    "capabilities": [
+      "completion",
+      "vision",
+      "tools",
+      "thinking"
+    ]
+  },
+  "loaded_at_start": [],
+  "memory_before": {
+    "available_gib": 43.223411560058594,
+    "total_gib": 59.76161193847656
+  },
+  "contexts": {
+    "8k": 8192
+  },
+  "options": {
+    "num_thread": 6,
+    "num_batch": 256,
+    "seed": 42,
+    "temperature": 0,
+    "draft_num_predict": 2
+  },
+  "max_seconds": 600,
+  "max_gpu_temp_c": 85,
+  "prompt_source": "benchmarks/2026-09-26/SER8-results-20260926-184042-475/settings.json",
+  "thinking_tokens": 3072
+}

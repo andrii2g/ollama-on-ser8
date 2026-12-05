@@ -1,0 +1,7 @@
+BEGIN=R7M4-K2V9-32k
+MIDDLE=P8T3-N6X1-32k
+END=W5H2-J9D4-32k
+
+Timeout values alone cannot establish service reliability because they capture only a single dimension of behavior: the maximum duration a request is allowed before being abandoned. A timeout setting tells us nothing about whether requests actually succeed, fail, or are retried within that window. A service configured with a generous timeout might still be unreliable if it returns errors quickly, while a service with a tight timeout might maintain high availability if its responses are consistently fast. Reliability is fundamentally about the ratio of successful outcomes to total attempts, and timeout_ms is silent on that ratio.
+
+To properly assess reliability, several additional measurements are needed. Error rates and HTTP status code distributions reveal whether requests complete successfully. Latency percentiles (p50, p95, p99) provide a fuller picture of response behavior than a single timeout ceiling. Retry counts and retry success rates indicate whether failures are transient or persistent. Throughput data contextualizes whether timeouts correlate with load. Finally, health check results and synthetic probe outcomes offer independent confirmation of availability. Without these complementary signals, timeout values remain an incomplete

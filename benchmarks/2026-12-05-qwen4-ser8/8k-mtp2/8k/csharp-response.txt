@@ -1,0 +1,53 @@
+# Length-Prefixed Message Reader
+
+## Return and Exception Contract
+
+| Outcome | Behavior |
+|---|---|
+| **Success** | Returns the decoded UTF-8 string (possibly empty for a zero-length payload) |
+| **Cancellation** | Throws `OperationCanceledException` |
+| **EOF before any bytes** | Throws `EndOfStreamException` |
+| **EOF inside a frame** | Throws `EndOfStreamException` |
+| **Payload > 1 MiB** | Throws `InvalidDataException` |
+| **Invalid UTF-8** | Throws `InvalidDataException` |
+| **Caller disposes stream** | Throws `ObjectDisposedException` (propagated) |
+
+The method **never** disposes the stream. It reads only from the stream; ownership remains with the caller.
+
+## Implementation
+
+```csharp
+using System;
+using System.Buffers.Binary;
+using System.IO;
+using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
+
+public static class FramedMessageReader
+{
+    private const int MaxPayloadBytes = 1 * 1024 * 1024; // 1 MiB
+    private const int LengthPrefixSize = 4;
+
+    /// <summary>
+    /// Reads one length-prefixed UTF-8 message from <paramref name="stream"/>.
+    /// The wire format is: [4-byte big-endian uint32 length][payload bytes].
+    /// </summary>
+    /// <returns>The decoded UTF-8 string payload.</returns>
+    /// <exception cref="EndOfStreamException">
+    /// The stream ended before the full frame (prefix or payload) was read.
+    /// </exception>
+    /// <exception cref="InvalidDataException">
+    /// The declared payload length exceeds 1 MiB, or the payload is not valid UTF-8.
+    /// </exception>
+    /// <exception cref="OperationCanceledException">
+    /// <paramref name="cancellationToken"/> was cancelled.
+    /// </exception>
+    /// <exception cref="ObjectDisposedException">
+    /// The stream was disposed by the caller.
+    /// </exception>
+    public static async Task<string> ReadMessageAsync(
+        NetworkStream stream,
+        CancellationToken cancellationToken = default)
+    {
+        // ── Phase 1: Read the 4-byte length prefix

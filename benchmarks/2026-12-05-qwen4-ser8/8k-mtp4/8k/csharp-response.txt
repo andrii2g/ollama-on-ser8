@@ -1,0 +1,64 @@
+# Length-Prefixed Message Reader
+
+## Return & Exception Contract
+
+| Outcome | Behavior |
+|---|---|
+| **Success** | Returns the decoded `string` (including empty strings for zero-length payloads) |
+| **Cancellation** | Throws `OperationCanceledException` |
+| **EOF before any bytes** | Throws `EndOfStreamException` |
+| **EOF inside a frame** | Throws `EndOfStreamException` |
+| **Payload > 1 MiB** | Throws `InvalidDataException` |
+| **Invalid UTF-8** | Throws `InvalidDataException` |
+| **Caller disposes stream** | Throws `ObjectDisposedException` (propagated) |
+
+The method **never** disposes the stream.
+
+## Implementation
+
+```csharp
+using System;
+using System.Buffers.Binary;
+using System.IO;
+using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
+
+public static class FramedMessageReader
+{
+    private const int MaxPayloadBytes = 1 * 1024 * 1024; // 1 MiB
+    private const int LengthPrefixSize = 4;
+
+    /// <summary>
+    /// Reads one length-prefixed UTF-8 message from <paramref name="stream"/>.
+    /// The wire format is: [4-byte big-endian uint32 length][payload bytes].
+    /// The caller's stream is NOT disposed.
+    /// </summary>
+    public static async Task<string> ReadMessageAsync(
+        NetworkStream stream,
+        CancellationToken cancellationToken = default)
+    {
+        // ── Phase 1: Read the 4-byte length prefix ──────────────────────
+        Span<byte> prefix = stackalloc byte[LengthPrefixSize];
+        int prefixFilled = 0;
+
+        while (prefixFilled < LengthPrefixSize)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+
+            int read = await stream.ReadAsync(
+                prefix.Slice(prefixFilled),
+                cancellationToken).ConfigureAwait(false);
+
+            if (read == 0)
+            {
+                // EOF before any or partial prefix
+                throw new EndOfStreamException(
+                    $"EOF while reading length prefix " +
+                    $"({prefixFilled}/{LengthPrefixSize} bytes received).");
+            }
+
+            prefixFilled += read;
+        }
+
+        // ── Phase

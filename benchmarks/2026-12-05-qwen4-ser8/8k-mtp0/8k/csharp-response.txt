@@ -1,0 +1,55 @@
+# Length-Prefixed Message Reader
+
+## Return & Exception Contract
+
+| Outcome | Behavior |
+|---|---|
+| **Returns** | The decoded UTF-8 `string` (possibly empty for a zero-length payload) |
+| **End of stream before any bytes** | `EndOfFileException` |
+| **End of stream mid-frame** | `EndOfFileException` |
+| **Payload > 1 MiB** | `InvalidDataException` (thrown *before* allocating) |
+| **Invalid UTF-8** | `InvalidDataException` (inner exception is `DecoderFallbackException`) |
+| **Cancellation requested** | `OperationCanceledException` |
+| **Caller's stream** | Never disposed |
+
+## Implementation
+
+```csharp
+using System;
+using System.Buffers.Binary;
+using System.IO;
+using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
+
+public static class FrameReader
+{
+    /// <summary>
+    /// Reads one length-prefixed UTF-8 message from <paramref name="stream"/>.
+    /// Wire format: [4 bytes big-endian uint32 length][payload bytes].
+    /// </summary>
+    /// <returns>The decoded UTF-8 string (may be empty).</returns>
+    /// <exception cref="EndOfFileException">
+    /// Thrown when the stream ends before the full frame is available.
+    /// </exception>
+    /// <exception cref="InvalidDataException">
+    /// Thrown when the declared length exceeds 1 MiB or the payload
+    /// is not valid UTF-8.
+    /// </exception>
+    /// <exception cref="OperationCanceledException">
+    /// Thrown when <paramref name="ct"/> is cancelled.
+    /// </exception>
+    public static async Task<string> ReadMessageAsync(
+        NetworkStream stream,
+        CancellationToken ct = default)
+    {
+        const int MaxPayloadBytes = 1 * 1024 * 1024; // 1 MiB
+        const int LengthPrefixSize = 4;
+
+        // ── Phase 1: Read the 4-byte length prefix ────────────────────
+        Span<byte> lengthBuf = stackalloc byte[LengthPrefixSize];
+        int filled = 0;
+
+        while (filled < LengthPrefixSize)
+        {
+            ct.Throw

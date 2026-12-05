@@ -1,0 +1,2 @@
+{"model": "qwen3.8:27b-mtp-q4_K_M", "created_at": "2026-12-05T16:29:54.9845411Z", "response": "READY", "done": false}
+{"model": "qwen3.8:27b-mtp-q4_K_M", "created_at": "2026-12-05T16:29:55.3530423Z", "response": "", "done": true, "done_reason": "stop", "context": [248045, 846, 198, 20206, 440, 6681, 82385, 13, 248046, 198, 248045, 74455, 198, 248068, 271, 248069, 271, 44061], "total_duration": 33776568300, "load_duration": 31718998900, "prompt_eval_count": 17, "prompt_eval_cached_count": 0, "prompt_eval_duration": 1686042000, "eval_count": 2, "eval_duration": 368645000}

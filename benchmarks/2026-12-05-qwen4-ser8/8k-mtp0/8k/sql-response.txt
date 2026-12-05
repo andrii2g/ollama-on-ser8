@@ -1,0 +1,26 @@
+# How a Relational Database Executes a SELECT Query
+
+## Parsing and Semantic Analysis
+
+When a SELECT query arrives at a relational database engine, the journey begins long before any data is touched. The raw SQL string first passes through a **parser**, which performs lexical analysis (tokenizing the input into recognizable symbols like keywords, identifiers, and operators) and syntactic analysis (checking the token stream against the grammar rules of SQL). If the query contains a syntax error — a missing comma, an unmatched parenthesis — the parser rejects it immediately with a parse error.
+
+Assuming the syntax is valid, the query moves into the **semantic analysis** phase. Here, the database resolves every table name and column reference against the system catalog (the metadata tables that describe the schema). It verifies that referenced tables exist, that the user has permission to access them, that column names are valid, and that data types are compatible with the operations being performed. For example, if you write:
+
+```sql
+SELECT o.order_id, c.customer_name, p.product_title
+FROM orders o
+JOIN customers c ON o.customer_id = c.id
+JOIN products p ON o.product_id = p.id
+WHERE c.region = 'EMEA'
+ORDER BY o.order_date DESC;
+```
+
+the semantic analyzer confirms that `orders`, `customers`, and `products` are real tables, that `order_id`, `customer_name`, `product_title`, `region`, and `order_date` are real columns, and that the join predicates compare compatible types. It also resolves any aliases (`o`, `c`, `p`) so that downstream phases can work with fully qualified references.
+
+## Query Optimization
+
+The semantic analyzer's output is a validated logical query tree, but executing it exactly as written would almost certainly be catastrophically slow. The **query optimizer** is the component that transforms the logical plan into a physically efficient execution strategy. This is arguably the most complex subsystem in a relational database, and it operates in several layers.
+
+**Statistics gathering.** The optimizer consults internal statistics maintained by the database: table row counts, column cardinality (the number of distinct values), histograms of data distribution, index selectivity, and average row width. These statistics are refreshed periodically by background jobs or `ANALYZE` commands. Without accurate statistics, the optimizer makes poor choices — a problem that plagues many production systems.
+
+**Predicate pushdown and simplification.** The optimizer rewrites predicates to apply them as early as possible. If a query filters

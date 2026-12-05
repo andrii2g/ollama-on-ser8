@@ -1,0 +1,91 @@
+{
+  "input": "8k/csharp-off-response.txt",
+  "referenceChecksPassed": 11,
+  "asSubmitted": {
+    "source": "qwen38.cs",
+    "wrappedMethod": false,
+    "providedCommonImports": false,
+    "compilerSdk": "10.0.404",
+    "referenceFramework": "net10.0",
+    "compile": {
+      "ExitCode": 1,
+      "Diagnostics": [
+        "Candidate.cs(46,57): error CS0246: The type or namespace name 'NetworkStream' could not be found (are you missing a using directive or an assembly reference?)"
+      ]
+    },
+    "behavior": null
+  },
+  "withStandardImports": {
+    "source": "qwen38.cs",
+    "wrappedMethod": false,
+    "providedCommonImports": true,
+    "compilerSdk": "10.0.404",
+    "referenceFramework": "net10.0",
+    "compile": {
+      "ExitCode": 0,
+      "Diagnostics": []
+    },
+    "behavior": {
+      "method": "NetworkProtocol.FrameReader.ReadFrameAsync",
+      "validMethodCount": 1,
+      "checks": [
+        {
+          "Name": "fragmented-read",
+          "Passed": true,
+          "Detail": "One-byte reads across the prefix and payload"
+        },
+        {
+          "Name": "clean-eof",
+          "Passed": true,
+          "Detail": "Threw EndOfStreamException for clean EOF"
+        },
+        {
+          "Name": "truncated-prefix",
+          "Passed": true,
+          "Detail": "EndOfStreamException"
+        },
+        {
+          "Name": "truncated-payload",
+          "Passed": true,
+          "Detail": "EndOfStreamException"
+        },
+        {
+          "Name": "zero-length",
+          "Passed": true,
+          "Detail": "Expected a valid empty string"
+        },
+        {
+          "Name": "valid-at-1-mib",
+          "Passed": true,
+          "Detail": "Expected all bytes of a valid 1 MiB frame"
+        },
+        {
+          "Name": "reject-1-mib-plus-one",
+          "Passed": true,
+          "Detail": "InvalidOperationException"
+        },
+        {
+          "Name": "reject-uint-max",
+          "Passed": true,
+          "Detail": "InvalidOperationException"
+        },
+        {
+          "Name": "reject-invalid-utf8",
+          "Passed": false,
+          "Detail": "Returned a string of length 2 instead of rejecting"
+        },
+        {
+          "Name": "cancel-pending-read",
+          "Passed": true,
+          "Detail": "OperationCanceledException"
+        },
+        {
+          "Name": "one-frame-and-stream-ownership",
+          "Passed": true,
+          "Detail": "Expected two intact frames on the same caller-owned stream"
+        }
+      ]
+    },
+    "behaviorExitCode": 1
+  }
+}

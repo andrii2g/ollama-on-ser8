@@ -1,0 +1,494 @@
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:17.6144079Z", "response": "#", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:17.73583Z", "response": " How", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:17.73583Z", "response": " a", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:17.73583Z", "response": " Rel", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:17.8589632Z", "response": "ational", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:17.8589632Z", "response": " Database", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:17.9762665Z", "response": " Executes", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:17.9762665Z", "response": " a", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:17.9762665Z", "response": " SELECT", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:18.0940876Z", "response": " Query", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:18.0940876Z", "response": "\n\n##", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:18.2178286Z", "response": " Parsing", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:18.3304976Z", "response": " and", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:18.3304976Z", "response": " Semantic", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:18.4456344Z", "response": " Analysis", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:18.4456344Z", "response": "\n\nWhen", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:18.5637933Z", "response": " a", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:18.5637933Z", "response": " SELECT", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:18.5637933Z", "response": " query", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:18.6760662Z", "response": " arrives", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:18.7944023Z", "response": " at", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:18.7944023Z", "response": " a", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:18.9095317Z", "response": " relational", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:18.9095317Z", "response": " database", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:18.9095317Z", "response": " engine", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:19.0236794Z", "response": ",", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:19.0236794Z", "response": " the", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:19.1342601Z", "response": " journey", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:19.134922Z", "response": " begins", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:19.134922Z", "response": " with", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:19.2469307Z", "response": " **", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:19.2469307Z", "response": "p", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:19.3722722Z", "response": "arsing", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:19.3722722Z", "response": "**.", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:19.3722722Z", "response": " The", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:19.4852697Z", "response": " raw", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:19.5942648Z", "response": " SQL", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:19.5951771Z", "response": " string", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:19.7036484Z", "response": " is", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:19.7036484Z", "response": " fed", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:19.8216364Z", "response": " into", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:19.8216364Z", "response": " a", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:19.8216364Z", "response": " parser", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:19.938646Z", "response": " that", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:19.938646Z", "response": " validates", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:20.0561734Z", "response": " its", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:20.0561734Z", "response": " syntax", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:20.1686482Z", "response": " against", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:20.2760435Z", "response": " the", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:20.2760435Z", "response": " language", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:20.3828141Z", "response": " grammar", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:20.4889754Z", "response": ",", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:20.595843Z", "response": " typically", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:20.595843Z", "response": " implemented", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:20.7007791Z", "response": " as", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:20.7007791Z", "response": " a", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:20.7007791Z", "response": " recursive", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:20.8055963Z", "response": " descent", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:20.8055963Z", "response": " or", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:20.9169191Z", "response": " L", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:21.0290558Z", "response": "AL", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:21.0290558Z", "response": "R", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:21.1407655Z", "response": " parser", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:21.1407655Z", "response": ".", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:21.2469173Z", "response": " The", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:21.3537747Z", "response": " parser", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:21.3537747Z", "response": " produces", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:21.4585926Z", "response": " an", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:21.5654356Z", "response": " abstract", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:21.5654356Z", "response": " syntax", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:21.5654356Z", "response": " tree", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:21.6732448Z", "response": " (", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:21.6732448Z", "response": "AST", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:21.6732448Z", "response": ")", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:21.7821574Z", "response": " \u2014", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:21.7821574Z", "response": " a", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:21.7821574Z", "response": " tree", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:21.8887974Z", "response": " structure", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:21.9964836Z", "response": " representing", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:21.9964836Z", "response": " the", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:22.1060995Z", "response": " query", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:22.2177398Z", "response": "'s", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:22.2177398Z", "response": " logical", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:22.3235371Z", "response": " components", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:22.3235371Z", "response": ".", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:22.4314333Z", "response": " For", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:22.4314333Z", "response": " example", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:22.5453088Z", "response": ",", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:22.5453088Z", "response": " given", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:22.6588861Z", "response": ":", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:22.7652826Z", "response": "\n\n```", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:22.7657575Z", "response": "sql", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:22.8727279Z", "response": "\nSELECT", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:22.8727279Z", "response": " o", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:22.9960276Z", "response": ".order", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:22.9960276Z", "response": "_id", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:23.1164632Z", "response": ",", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:23.1164632Z", "response": " c", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:23.2281506Z", "response": ".name", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:23.2281506Z", "response": ",", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:23.3358241Z", "response": " SUM", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:23.3358241Z", "response": "(", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:23.4448643Z", "response": "oi", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:23.4448643Z", "response": ".quantity", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:23.5519795Z", "response": " *", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:23.6670588Z", "response": " oi", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:23.6670588Z", "response": ".unit", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:23.789399Z", "response": "_price", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:23.789399Z", "response": ")", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:23.9023332Z", "response": " AS", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:23.9023332Z", "response": " total", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:24.0133988Z", "response": "\nFROM", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:24.0133988Z", "response": " orders", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:24.122868Z", "response": " o", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:24.2306915Z", "response": "\nJOIN", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:24.2306915Z", "response": " customers", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:24.35397Z", "response": " c", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:24.35397Z", "response": " ON", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:24.4694044Z", "response": " o", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:24.5812397Z", "response": ".customer", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:24.5812397Z", "response": "_id", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:24.5812397Z", "response": " =", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:24.6973982Z", "response": " c", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:24.6973982Z", "response": ".id", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:24.8044206Z", "response": "\nJOIN", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:24.8044206Z", "response": " order", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:24.9226335Z", "response": "_items", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:24.9226335Z", "response": " oi", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:25.04013Z", "response": " ON", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:25.04013Z", "response": " oi", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:25.1523704Z", "response": ".order", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:25.1523704Z", "response": "_id", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:25.1523704Z", "response": " =", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:25.2654649Z", "response": " o", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:25.2654649Z", "response": ".id", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:25.3811153Z", "response": "\nWHERE", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:25.3811153Z", "response": " o", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:25.3811153Z", "response": ".order", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:25.4977066Z", "response": "_date", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:25.4977066Z", "response": " >=", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:25.6102765Z", "response": " '", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:25.6111543Z", "response": "2", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:25.6111543Z", "response": "0", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:25.7270583Z", "response": "2", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:25.72742Z", "response": "4", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:25.8354777Z", "response": "-", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:25.8354777Z", "response": "0", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:25.9447261Z", "response": "1", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:25.9457025Z", "response": "-", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:26.0521665Z", "response": "0", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:26.0521665Z", "response": "1", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:26.0521665Z", "response": "'", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:26.1735957Z", "response": "\nGROUP", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:26.2795002Z", "response": " BY", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:26.2795002Z", "response": " o", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:26.382192Z", "response": ".order", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:26.382192Z", "response": "_id", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:26.382192Z", "response": ",", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:26.4869182Z", "response": " c", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:26.4869182Z", "response": ".name", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:26.5921069Z", "response": "\nHAV", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:26.7049635Z", "response": "ING", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:26.7049635Z", "response": " SUM", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:26.8112266Z", "response": "(", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:26.8112266Z", "response": "oi", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:26.8112266Z", "response": ".quantity", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:26.9090498Z", "response": " *", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:26.9090498Z", "response": " oi", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:26.9090498Z", "response": ".unit", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:27.0094217Z", "response": "_price", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:27.0094217Z", "response": ")", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:27.0094217Z", "response": " >", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:27.118664Z", "response": " 5", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:27.2347237Z", "response": "0", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:27.2347237Z", "response": "0", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:27.3490832Z", "response": "\nORDER", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:27.3490832Z", "response": " BY", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:27.4573165Z", "response": " total", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:27.4573165Z", "response": " DESC", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:27.5741771Z", "response": ";", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:27.5741771Z", "response": "\n```", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:27.6800516Z", "response": "\n\nThe", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:27.6810562Z", "response": " parser", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:27.7900741Z", "response": " recognizes", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:27.790854Z", "response": " clauses", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:27.9028287Z", "response": " (", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:27.9028287Z", "response": "SELECT", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:27.9028287Z", "response": ",", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:28.0206792Z", "response": " FROM", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:28.0206792Z", "response": ",", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:28.0206792Z", "response": " JOIN", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:28.1341639Z", "response": ",", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:28.1341639Z", "response": " WHERE", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:28.1341639Z", "response": ",", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:28.2389476Z", "response": " GROUP", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:28.2389476Z", "response": " BY", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:28.2389476Z", "response": ",", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:28.3503605Z", "response": " H", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:28.3503605Z", "response": "AVING", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:28.3503605Z", "response": ",", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:28.4682919Z", "response": " ORDER", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:28.4682919Z", "response": " BY", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:28.4682919Z", "response": ")", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:28.5883827Z", "response": " and", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:28.5883827Z", "response": " builds", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:28.7037537Z", "response": " a", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:28.8161679Z", "response": " tree", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:28.8168516Z", "response": " where", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:28.9321821Z", "response": " each", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:28.9321821Z", "response": " node", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:28.9321821Z", "response": " corresponds", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:29.0493637Z", "response": " to", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:29.0493637Z", "response": " a", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:29.1715201Z", "response": " clause", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:29.2928988Z", "response": " or", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:29.4084301Z", "response": " expression", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:29.4084301Z", "response": ".", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:29.5195592Z", "response": " Following", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:29.6337169Z", "response": " parsing", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:29.6337169Z", "response": ",", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:29.7537011Z", "response": " the", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:29.7537011Z", "response": " **", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:29.8660726Z", "response": "semantic", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:29.8660726Z", "response": " analyzer", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:29.9765236Z", "response": "**", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:29.9765236Z", "response": " resolves", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:30.0828074Z", "response": " column", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:30.1889743Z", "response": " references", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:30.2946149Z", "response": " against", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:30.2946149Z", "response": " the", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:30.3992968Z", "response": " system", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:30.3992968Z", "response": " catalog", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:30.3992968Z", "response": " (", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:30.5152316Z", "response": "metadata", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:30.5152316Z", "response": " tables", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:30.6286878Z", "response": " that", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:30.7342637Z", "response": " store", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:30.7342637Z", "response": " schema", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:30.7342637Z", "response": " information", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:30.8401414Z", "response": ").", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:30.8401414Z", "response": " It", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:30.8401414Z", "response": " verifies", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:30.949083Z", "response": " that", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:30.9494551Z", "response": " `", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:30.9494551Z", "response": "o", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:31.0680208Z", "response": ".order", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:31.0680208Z", "response": "_id", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:31.0680208Z", "response": "`", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:31.1827095Z", "response": " actually", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:31.1827095Z", "response": " exists", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:31.1827095Z", "response": " in", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:31.2977929Z", "response": " the", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:31.2977929Z", "response": " `", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:31.2977929Z", "response": "orders", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:31.4106641Z", "response": "`", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:31.4106641Z", "response": " table", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:31.5210352Z", "response": ",", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:31.5210352Z", "response": " that", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:31.5210352Z", "response": " `", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:31.6373605Z", "response": "c", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:31.6373605Z", "response": ".name", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:31.746845Z", "response": "`", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:31.746845Z", "response": " belongs", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:31.8529206Z", "response": " to", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:31.8529206Z", "response": " `", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:31.8529206Z", "response": "customers", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:31.9616233Z", "response": "`,", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:31.9616233Z", "response": " and", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:31.9616233Z", "response": " that", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:32.0762621Z", "response": " all", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:32.1911328Z", "response": " referenced", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:32.3064546Z", "response": " tables", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:32.3064546Z", "response": " and", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:32.4193616Z", "response": " columns", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:32.4193616Z", "response": " are", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:32.4193616Z", "response": " valid", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:32.5260778Z", "response": ".", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:32.5260778Z", "response": " It", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:32.5260778Z", "response": " also", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:32.6341732Z", "response": " resolves", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:32.6341732Z", "response": " implicit", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:32.7462608Z", "response": " type", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:32.7462608Z", "response": " coerc", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:32.8646486Z", "response": "ions", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:32.8646486Z", "response": " \u2014", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:32.9834179Z", "response": " for", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:32.9842837Z", "response": " instance", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:33.1048092Z", "response": ",", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:33.1048092Z", "response": " if", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:33.2190287Z", "response": " `", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:33.3405673Z", "response": "unit", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:33.4575178Z", "response": "_price", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:33.4575178Z", "response": "`", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:33.5681345Z", "response": " is", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:33.5681345Z", "response": " stored", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:33.6746286Z", "response": " as", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:33.6746286Z", "response": " a", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:33.7911418Z", "response": " DEC", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:33.7911418Z", "response": "IMAL", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:33.7911418Z", "response": " but", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:33.8982006Z", "response": " multiplied", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:34.0072807Z", "response": " by", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:34.0079382Z", "response": " an", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:34.1178943Z", "response": " INTEGER", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:34.2360716Z", "response": " quantity", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:34.2360716Z", "response": ",", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:34.3392051Z", "response": " the", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:34.3392051Z", "response": " engine", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:34.3404642Z", "response": " decides", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:34.4512566Z", "response": " on", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:34.4512566Z", "response": " the", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:34.5632244Z", "response": " appropriate", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:34.5632244Z", "response": " numeric", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:34.6715513Z", "response": " type", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:34.6715513Z", "response": " for", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:34.7822583Z", "response": " the", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:34.7822583Z", "response": " result", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:34.7822583Z", "response": ".", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:34.8943133Z", "response": " At", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:35.0037629Z", "response": " this", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:35.0037629Z", "response": " stage", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:35.0037629Z", "response": ",", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:35.109339Z", "response": " the", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:35.1096898Z", "response": " database", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:35.2261644Z", "response": " also", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:35.2261644Z", "response": " checks", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:35.3323835Z", "response": " permissions", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:35.3323835Z", "response": ":", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:35.4390018Z", "response": " does", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:35.4390018Z", "response": " the", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:35.4390018Z", "response": " connecting", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:35.544946Z", "response": " user", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:35.544946Z", "response": " have", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:35.544946Z", "response": " SELECT", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:35.6550984Z", "response": " privileges", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:35.6550984Z", "response": " on", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:35.6550984Z", "response": " these", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:35.7639623Z", "response": " tables", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:35.7639623Z", "response": "?", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:35.882098Z", "response": "\n\n##", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:35.9922651Z", "response": " Query", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:35.9922651Z", "response": " Optimization", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:36.2046451Z", "response": "\n\nThe", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:36.309859Z", "response": " semantic", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:36.309859Z", "response": " analyzer", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:36.4201872Z", "response": " hands", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:36.5320138Z", "response": " off", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:36.5324112Z", "response": " a", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:36.6384736Z", "response": " validated", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:36.6388113Z", "response": " logical", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:36.6388113Z", "response": " query", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:36.7444133Z", "response": " plan", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:36.8531287Z", "response": " to", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:36.8531287Z", "response": " the", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:36.8531287Z", "response": " **", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:36.9629144Z", "response": "query", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:36.9629144Z", "response": " optimizer", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:36.9629144Z", "response": "**,", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:37.0715166Z", "response": " which", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:37.0715166Z", "response": " is", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:37.0715166Z", "response": " arguably", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:37.180229Z", "response": " the", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:37.180229Z", "response": " most", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:37.180229Z", "response": " complex", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:37.2922006Z", "response": " component", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:37.3982523Z", "response": " of", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:37.3982523Z", "response": " the", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:37.3982523Z", "response": " engine", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:37.503896Z", "response": ".", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:37.503896Z", "response": " The", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:37.503896Z", "response": " optimizer", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:37.611989Z", "response": "'s", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:37.611989Z", "response": " job", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:37.611989Z", "response": " is", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:37.7166413Z", "response": " to", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:37.7166413Z", "response": " find", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:37.8239418Z", "response": " the", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:37.8239418Z", "response": " most", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:37.8239418Z", "response": " efficient", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:37.9302336Z", "response": " physical", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:38.0413539Z", "response": " execution", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:38.0413539Z", "response": " strategy", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:38.0413539Z", "response": ".", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:38.1549204Z", "response": " This", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:38.2647385Z", "response": " involves", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:38.3737269Z", "response": " two", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:38.3737269Z", "response": " phases", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:38.4815494Z", "response": ":", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:38.4824079Z", "response": " logical", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:38.589745Z", "response": " optimization", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:38.589745Z", "response": " and", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:38.589745Z", "response": " physical", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:38.7001835Z", "response": " optimization", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:38.7001835Z", "response": ".", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:38.8077562Z", "response": "\n\n**", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:38.8077562Z", "response": "Logical", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:38.8077562Z", "response": " optimization", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:38.9147383Z", "response": "**", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:38.9147383Z", "response": " applies", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:39.0865339Z", "response": " rule", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:39.1974745Z", "response": "-based", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:39.1983797Z", "response": " transformations", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:39.1983797Z", "response": " that", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:39.3076598Z", "response": " preserve", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:39.4150799Z", "response": " semantics", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:39.5222661Z", "response": " while", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:39.6390289Z", "response": " simpl", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:39.7600044Z", "response": "ifying", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:39.7600044Z", "response": " the", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:39.8716011Z", "response": " query", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:39.8716011Z", "response": ".", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:39.9818295Z", "response": " Common", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:40.0951789Z", "response": " transformations", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:40.0951789Z", "response": " include", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:40.0951789Z", "response": ":", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:40.20431Z", "response": "\n\n-", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:40.20431Z", "response": " **", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:40.3167314Z", "response": "Predicate", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:40.3167314Z", "response": " push", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:40.4250351Z", "response": "down", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:40.4250351Z", "response": "**:", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:40.5356891Z", "response": " Moving", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:40.5356891Z", "response": " filter", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:40.6443238Z", "response": " conditions", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:40.6443238Z", "response": " as", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:40.7559926Z", "response": " close", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:40.864623Z", "response": " to", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:40.864623Z", "response": " the", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:40.9849491Z", "response": " data", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:40.9849491Z", "response": " source", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:41.1050984Z", "response": " as", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:41.1050984Z", "response": " possible", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:41.2162951Z", "response": ".", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:41.2162951Z", "response": " The", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:41.3256854Z", "response": " condition", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:41.3256854Z", "response": " `", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:41.3256854Z", "response": "o", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:41.430933Z", "response": ".order", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:41.430933Z", "response": "_date", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:41.430933Z", "response": " >=", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:41.5386298Z", "response": " '", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:41.5395439Z", "response": "2", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:41.6422532Z", "response": "0", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:41.6422532Z", "response": "2", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:41.7550773Z", "response": "4", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:41.7550773Z", "response": "-", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:41.8623992Z", "response": "0", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:41.8623992Z", "response": "1", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:41.9749368Z", "response": "-", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:41.9749368Z", "response": "0", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:42.0782935Z", "response": "1", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:42.0782935Z", "response": "'", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:42.189316Z", "response": "`", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:42.189316Z", "response": " gets", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:42.2971197Z", "response": " pushed", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:42.2971197Z", "response": " down", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:42.4055879Z", "response": " to", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:42.4055879Z", "response": " the", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:42.5142856Z", "response": " scan", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:42.5150549Z", "response": " of", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:42.6215547Z", "response": " the", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:42.6215547Z", "response": " `", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:42.6215547Z", "response": "orders", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:42.7239607Z", "response": "`", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:42.7239607Z", "response": " table", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:42.8332296Z", "response": " rather", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:42.8332296Z", "response": " than", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:42.8332296Z", "response": " being", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:42.9534386Z", "response": " applied", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:42.9534386Z", "response": " after", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:42.9534386Z", "response": " the", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:43.0749387Z", "response": " join", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:43.0749387Z", "response": ".", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:43.1975415Z", "response": "\n-", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:43.1975415Z", "response": " **", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:43.3096218Z", "response": "Projection", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:43.3096218Z", "response": " pruning", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:43.4202893Z", "response": "**:", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:43.4202893Z", "response": " Elim", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:43.5322977Z", "response": "inating", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:43.5322977Z", "response": " columns", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:43.6433945Z", "response": " that", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:43.6433945Z", "response": " are", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:43.6433945Z", "response": " never", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:43.7562559Z", "response": " referenced", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:43.7562559Z", "response": " in", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:43.8649361Z", "response": " the", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:43.8649361Z", "response": " final", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:43.865635Z", "response": " output", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:43.9806525Z", "response": ".", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:43.9806525Z", "response": " If", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:44.0887467Z", "response": " the", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:44.0887467Z", "response": " query", "done": false}
+{"model": "qwen4:35b-a3b-q4_K_M", "created_at": "2026-12-05T16:18:44.0887467Z", "response": "", "done": true, "done_reason": "length", "context": [248045, 8678, 198, 24342, 286, 4879, 369, 716, 310, 974, 13, 248046, 198, 248045, 846, 198, 7734, 264, 11346, 10597, 15673, 314, 1204, 264, 68766, 4475, 49703, 317, 64, 18519, 3134, 13, 17227, 21621, 11, 3134, 8842, 11, 24163, 11, 27743, 11, 27355, 11, 317, 40464, 11, 321, 13064, 2961, 13, 5272, 3679, 41228, 321, 9989, 13, 248046, 198, 248045, 74455, 198, 248068, 248069, 2, 2500, 264, 6309, 1605, 9698, 53677, 264, 18519, 11033, 271, 550, 72244, 321, 71805, 17775, 271, 4350, 264, 18519, 3134, 28712, 506, 264, 68766, 4475, 4560, 11, 279, 11285, 11690, 440, 2972, 79, 27664, 159034, 561, 6891, 7622, 886, 369, 21620, 1083, 264, 6518, 421, 25419, 1141, 18890, 2272, 279, 3992, 30394, 11, 10813, 11205, 430, 264, 29812, 35727, 466, 436, 939, 49, 6518, 13, 561, 6518, 18082, 449, 7859, 18890, 4757, 318, 6148, 8, 1892, 264, 4757, 5759, 13661, 279, 3134, 579, 19214, 6599, 13, 1690, 3010, 11, 2574, 25, 271, 71093, 3427, 198, 4703, 296, 13638, 816, 11, 272, 2557, 11, 29732, 7, 6517, 33157, 348, 72094, 25318, 8768, 8, 5574, 2702, 198, 29109, 9861, 296, 198, 72910, 6112, 272, 6004, 296, 30737, 816, 283, 272, 1702, 198, 72910, 1906, 11789, 72094, 6004, 72094, 13638, 816, 283, 296, 1702, 198, 25665, 296, 13638, 4028, 2518, 359, 17, 15, 17, 19, 12, 15, 16, 12, 15, 16, 6, 198, 40106, 7466, 296, 13638, 816, 11, 272, 2557, 198, 69784, 1658, 29732, 7, 6517, 33157, 348, 72094, 25318, 8768, 8, 835, 220, 20, 15, 15, 198, 13023, 7466, 2702, 15616, 26, 198, 71093, 271, 760, 6518, 43217, 47451, 318, 4703, 11, 4154, 11, 12693, 11, 5120, 11, 26008, 7466, 11, 462, 80836, 11, 15064, 7466, 8, 321, 21426, 264, 4757, 1332, 1754, 2357, 32107, 310, 264, 20984, 466, 7258, 13, 22006, 21621, 11, 279, 2972, 46262, 52823, 332, 61161, 3145, 14619, 2272, 279, 1785, 15922, 318, 17111, 12269, 421, 3436, 10485, 1928, 553, 1049, 84828, 421, 1510, 78, 13638, 816, 63, 3404, 6513, 303, 279, 1510, 7667, 63, 1898, 11, 421, 1510, 66, 2557, 63, 16673, 310, 1510, 38822, 7561, 321, 421, 660, 24001, 12269, 321, 7890, 513, 2610, 13, 1049, 1048, 61161, 17457, 913, 52439, 880, 1892, 364, 2774, 11, 413, 1510, 3715, 8768, 63, 369, 9476, 430, 264, 41402, 36333, 694, 53070, 539, 449, 29392, 11846, 11, 279, 4560, 26731, 383, 279, 8053, 23311, 913, 364, 279, 1067, 13, 2332, 411, 6228, 11, 279, 4475, 1048, 11988, 8279, 25, 1503, 279, 20275, 1156, 599, 18519, 34547, 383, 1439, 12269, 30, 271, 550, 11033, 55804, 271, 760, 40355, 52823, 5888, 974, 264, 31265, 19214, 3134, 3019, 310, 279, 2972, 1574, 24816, 93868, 864, 369, 34383, 279, 1379, 6150, 3566, 314, 279, 4560, 13, 561, 24816, 579, 2531, 369, 310, 1423, 279, 1379, 10727, 6745, 10993, 8024, 13, 1061, 17077, 1330, 33286, 25, 19214, 24460, 321, 6745, 24460, 13, 271, 332, 62141, 24460, 332, 16298, 5728, 5792, 51192, 421, 20480, 50921, 1345, 15036, 7520, 279, 3134, 13, 7474, 51192, 2830, 25, 271, 12, 2972, 35128, 4336, 2829, 92217, 36381, 3915, 4530, 430, 3160, 310, 279, 795, 2450, 430, 3102, 13, 561, 2876, 1510, 78, 13638, 4028, 2518, 359, 17, 15, 17, 19, 12, 15, 16, 12, 15, 16, 6, 63, 5055, 14943, 1441, 310, 279, 8307, 314, 279, 1510, 7667, 63, 1898, 4598, 1056, 1602, 8977, 1238, 279, 4973, 13, 198, 12, 2972, 44777, 82253, 92217, 40914, 15405, 7890, 421, 513, 2496, 24001, 303, 279, 1534, 2468, 13, 1368, 279, 3134], "total_duration": 27347419200, "load_duration": 3709700, "prompt_eval_count": 64, "prompt_eval_cached_count": 0, "prompt_eval_duration": 866688000, "eval_count": 512, "eval_duration": 26474450000}

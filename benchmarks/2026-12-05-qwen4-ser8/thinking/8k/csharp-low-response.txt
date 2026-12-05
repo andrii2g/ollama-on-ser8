@@ -1,0 +1,20 @@
+## Contract
+
+```csharp
+public static Task<string> ReadMessageAsync(NetworkStream stream, CancellationToken cancellationToken = default)
+```
+
+**Returns:** a non-null `string` containing exactly the decoded payload. A zero-length frame yields `string.Empty`. The method never returns `null`, never returns a partially decoded string, and never leaves the stream positioned mid-frame on success.
+
+**Throws:**
+
+| Exception | When |
+|---|---|
+| `ArgumentNullException` | `stream` is `null` |
+| `EndOfStreamException` | EOF after 1–3 prefix bytes, or EOF after 1..N-1 payload bytes (truncated frame) |
+| `InvalidDataException` | Declared length > 1 MiB, or payload is not valid UTF-8 |
+| `OperationCanceledException` | `cancellationToken` was already signaled, or is signaled during a read |
+| `ObjectDisposedException` | Stream/socket already closed |
+| `IOException` / `SocketException` | Underlying transport error (propagated as-is) |
+
+**Clean EOF (0 bytes read for the first prefix byte) is *not* an exception** — it returns `string.Empty` so the caller can distinguish "no more frames" from "corrupt frame". If you'd rather treat it as

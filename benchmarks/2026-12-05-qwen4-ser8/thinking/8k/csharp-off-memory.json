@@ -1,0 +1,92 @@
+[
+  {
+    "elapsed_sec": 0,
+    "gpu_temperature_c": 50.0,
+    "available_gib": 8.171180725097656,
+    "total_gib": 59.76161193847656
+  },
+  {
+    "elapsed_sec": 0.0,
+    "gpu_temperature_c": 50.0,
+    "available_gib": 8.170875549316406,
+    "total_gib": 59.76161193847656
+  },
+  {
+    "elapsed_sec": 5.01,
+    "gpu_temperature_c": 53.0,
+    "available_gib": 8.132640838623047,
+    "total_gib": 59.76161193847656
+  },
+  {
+    "elapsed_sec": 10.03,
+    "gpu_temperature_c": 56.0,
+    "available_gib": 8.140148162841797,
+    "total_gib": 59.76161193847656
+  },
+  {
+    "elapsed_sec": 15.04,
+    "gpu_temperature_c": 54.0,
+    "available_gib": 8.141654968261719,
+    "total_gib": 59.76161193847656
+  },
+  {
+    "elapsed_sec": 20.06,
+    "gpu_temperature_c": 58.0,
+    "available_gib": 8.109729766845703,
+    "total_gib": 59.76161193847656
+  },
+  {
+    "elapsed_sec": 25.06,
+    "gpu_temperature_c": 56.0,
+    "available_gib": 8.092414855957031,
+    "total_gib": 59.76161193847656
+  },
+  {
+    "elapsed_sec": 30.06,
+    "gpu_temperature_c": 57.0,
+    "available_gib": 8.0950927734375,
+    "total_gib": 59.76161193847656
+  },
+  {
+    "elapsed_sec": 35.07,
+    "gpu_temperature_c": 57.0,
+    "available_gib": 8.069774627685547,
+    "total_gib": 59.76161193847656
+  },
+  {
+    "elapsed_sec": 40.07,
+    "gpu_temperature_c": 59.0,
+    "available_gib": 8.027088165283203,
+    "total_gib": 59.76161193847656
+  },
+  {
+    "elapsed_sec": 45.08,
+    "gpu_temperature_c": 59.0,
+    "available_gib": 8.016529083251953,
+    "total_gib": 59.76161193847656
+  },
+  {
+    "elapsed_sec": 50.09,
+    "gpu_temperature_c": 59.0,
+    "available_gib": 8.020027160644531,
+    "total_gib": 59.76161193847656
+  },
+  {
+    "elapsed_sec": 55.1,
+    "gpu_temperature_c": 59.0,
+    "available_gib": 7.999134063720703,
+    "total_gib": 59.76161193847656
+  },
+  {
+    "elapsed_sec": 60.11,
+    "gpu_temperature_c": 58.0,
+    "available_gib": 8.010711669921875,
+    "total_gib": 59.76161193847656
+  },
+  {
+    "elapsed_sec": 65.12,
+    "gpu_temperature_c": 58.0,
+    "available_gib": 7.995635986328125,
+    "total_gib": 59.76161193847656
+  }
+]

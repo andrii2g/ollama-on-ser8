@@ -1,0 +1,7 @@
+BEGIN=R7M4-K2V9-16k
+MIDDLE=P8T3-N6X1-16k
+END=W5H2-J9D4-16k
+
+Timeout values alone cannot establish service reliability because they capture only a single dimension of behavior: the configured or observed upper bound on how long a request may take before it is considered failed. A timeout value tells you nothing about whether the service actually succeeded, failed, or was never reached. A service with a generous timeout might be consistently failing, while one with a tight timeout might be performing flawlessly within its constraints. Reliability is fundamentally about the ratio of successful outcomes to total attempts, and timeout_ms is not that ratio.
+
+To properly assess reliability, several additional measurements are needed. First, success and failure rates must be tracked explicitly—counting completed requests against total requests over a defined window. Second, error classification matters: distinguishing between timeouts, connection refusals, application-level errors, and partial responses reveals whether failures originate from the service itself, the network, or the client. Third, latency distributions (not just maximums) such as p50, p95, and p99 percentiles provide insight into whether performance is stable or degrading under load. Fourth, retry behavior and attempt counts must be correlated with outcomes to understand whether retries are masking systemic issues. Finally, health check results, saturation metrics, and dependency status provide context that a timeout value in isolation simply cannot convey.

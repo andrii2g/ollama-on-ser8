@@ -1,0 +1,26 @@
+# Incident Summary: Cache Expiration Storm
+
+## Timeline
+
+- **09:05** — A cache configuration change set all product keys to expire simultaneously at 09:15.
+- **09:15** — Cache expiration triggered. Request rate held steady at 120 requests/second, but database reads surged from 40 to 960 queries/second (a 24× increase). Application CPU remained below 55%. The connection pool hit its 100-connection limit. Request p95 latency rose from 180 ms to 4.8 seconds. Between 09:15 and 09:22, 840 requests returned HTTP 503.
+- **09:18** — On-call engineer rolled back the configuration. This stopped new synchronized expirations but did not restore already-expired cache entries.
+- **09:22** — A controlled cache warm-up completed; p95 returned to 190 ms. Logs showed many concurrent loads for the same 20 product IDs. The database team confirmed no failed database nodes.
+
+## Confirmed Cause
+
+Synchronized expiration of all product cache keys at the same instant, combined with duplicate concurrent loads for the same product IDs (observed for 20 products), created a thundering-herd effect. This drove database reads from 40 to 960 queries/second and exhausted the 100-connection pool, producing 840 HTTP 503 responses over a 7-minute window.
+
+## Contributing Factors
+
+- **No TTL jitter:** All keys shared an identical expiration time, guaranteeing simultaneous misses.
+- **No request coalescing:** Multiple concurrent requests for the same product ID each issued an independent database query, amplifying load.
+- **Network packet loss** was suggested as a factor but was not measured; it remains an unconfirmed hypothesis.
+- **No confirmed data loss or unauthorized access** occurred.
+
+## Actions
+
+| Action | Owner | Deadline | Rationale |
+|--------|-------|----------|-----------|
+| Add per-key request coalescing | Mira | Tuesday | Collapses duplicate concurrent loads for the same key into a single database query, directly reducing the amplification that turned 120 req/s into 960 queries/s. |
+| Introduce TTL jitter | Oleh | Wednesday |

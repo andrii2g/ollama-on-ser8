@@ -1,0 +1,26 @@
+# Incident Summary: Cache Expiration Storm
+
+## Timeline
+
+- **09:05** — A cache configuration change set all product keys to expire simultaneously at 09:15.
+- **09:15** — Request rate held steady at 120 requests/second, but database reads surged from 40 to 960 queries/second (a 24× increase). Application CPU remained below 55%. The connection pool hit its ceiling of 100 connections. Request p95 latency rose from 180 ms to 4.8 seconds. Between 09:15 and 09:22, 840 requests returned HTTP 503.
+- **09:18** — The on-call engineer rolled back the configuration. This stopped new synchronized expirations but did not restore already-expired cache entries.
+- **09:22** — A controlled cache warm-up completed; p95 returned to 190 ms. Logs showed many concurrent loads for the same 20 product IDs. The database team confirmed no failed database nodes.
+
+## Confirmed Cause
+
+Synchronized expiration of all product cache keys at a single moment caused a cache stampede. Because every key expired at once, the cache provided no protection, and the full request load fell through to the database. This was amplified by duplicate concurrent loads for the same 20 product IDs—multiple threads independently fetched identical data, multiplying database pressure beyond what the request rate alone would produce.
+
+## Contributing Factors
+
+- **No TTL jitter:** All keys shared an identical expiration time, guaranteeing simultaneous misses.
+- **No request coalescing:** Concurrent requests for the same key each issued an independent database query rather than sharing a single in-flight load.
+- **Connection pool saturation:** The 100-connection limit became the bottleneck, converting elevated latency into outright 503 errors.
+- **Network packet loss** was suggested as a possible factor but was not measured; it remains an unconfirmed hypothesis.
+
+## Actions
+
+| Action | Owner | Deadline | Rationale |
+|--------|-------|----------|-----------|
+| Per-key request coalescing | Mira | Tuesday | Collapses concurrent loads for the same key into a single database query, directly eliminating the duplicate-load amplification confirmed in logs. |
+| TTL jitter | Oleh | Wednesday | Randomizes expiration times across keys

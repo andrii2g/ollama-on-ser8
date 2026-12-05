@@ -1,0 +1,9 @@
+BEGIN=R7M4-K2V9-128k
+MIDDLE=P8T3-N6X1-128k
+END=W5H2-J9D4-128k
+
+Timeout values alone cannot establish service reliability because they capture only one dimension of system behavior: the configured or observed upper bound for a request to complete. A high timeout does not mean a service is unreliable, and a low timeout does not guarantee it is reliable. Timeout values are essentially thresholds, not outcomes. They tell us how long a system is willing to wait, but not whether requests actually succeeded, failed, degraded, or were retried within those bounds.
+
+To assess reliability, additional measurements are needed. Error rates reveal how frequently requests fail. Latency distributions, such as p50, p95, and p99 response times, show whether performance is consistent or volatile. Throughput metrics indicate how much load a service handles over time. Availability metrics, such as uptime percentages or successful request ratios, provide a direct view of service health. Retry counts and circuit breaker states help identify whether failures are being absorbed or cascading.
+
+Reliability is a property of behavior under real conditions, not a property of configuration limits. Without observing actual

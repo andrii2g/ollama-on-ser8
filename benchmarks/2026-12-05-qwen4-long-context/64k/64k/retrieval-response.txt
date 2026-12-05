@@ -1,0 +1,7 @@
+BEGIN=R7M4-K2V9-64k
+MIDDLE=P8T3-N6X1-64k
+END=W5H2-J9D4-64k
+
+Timeout values alone cannot establish service reliability because they measure only the configured upper bound for a request, not whether the service actually succeeded, failed, or degraded in any meaningful way. A high timeout does not indicate poor reliability, and a low timeout does not guarantee good reliability. Timeout values are static configuration parameters that define when a caller should stop waiting, but they say nothing about the actual outcomes of requests during real traffic conditions.
+
+To properly assess service reliability, several additional measurements are needed. Error rates and failure ratios reveal how often requests actually fail rather than merely how long callers are willing to wait. Latency distributions, including percentiles such as p50, p95, and p99, show the real response time behavior rather than a single boundary value. Throughput metrics indicate whether the service is handling expected load. Availability measurements over defined time windows capture downtime periods that timeout values cannot reflect. Retry patterns and circuit breaker states provide insight into how dependent services behave under stress. Additionally, saturation metrics such as CPU utilization, memory pressure, and connection pool exhaustion

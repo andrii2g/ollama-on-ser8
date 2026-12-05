@@ -18,16 +18,17 @@ import urllib.request
 from gpu_temperature import gpu_temperature
 from runner_pauses import RunnerPauses
 
-BASE = 'http://127.0.0.1:11434'
+LOOPBACK = '127.0.0.1'
+DEFAULT_PORT = 11434
 CONTEXTS = {'16k': 16384, '32k': 32768, '64k': 65536, '128k': 131072}
 RECORDS = {'16k': 380, '32k': 760, '64k': 1520, '128k': 3040}
 WEIGHT = 'f5f1dd8920d417aac2718b0bda3403da274301efdd6760b4f0f4b864ff2ad57d'
 HTTP = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
 
-def api(path, body=None):
+def api(path, body=None, *, port=DEFAULT_PORT):
     data = None if body is None else json.dumps(body).encode()
-    req = urllib.request.Request(BASE + path, data=data, headers={'Content-Type': 'application/json'})
+    req = urllib.request.Request(f'http://{LOOPBACK}:{port}{path}', data=data, headers={'Content-Type': 'application/json'})
     with HTTP.open(req, timeout=30) as response:
         content = response.read()
         return json.loads(content) if content else None
@@ -63,10 +64,10 @@ def prompt(tag, record_count=None):
     return '\n'.join(lines), codes
 
 
-def request_run(directory, label, body, max_seconds, max_gpu_temp, pause_controller=None):
+def request_run(directory, label, body, max_seconds, max_gpu_temp, pause_controller=None, *, port=DEFAULT_PORT):
     save(directory / (label + '-request.json'), body)
     start = time.monotonic()
-    conn = http.client.HTTPConnection('127.0.0.1', 11434, timeout=max_seconds + 60)
+    conn = http.client.HTTPConnection(LOOPBACK, port, timeout=max_seconds + 60)
     finished = threading.Event()
     samples = [{'elapsed_sec': 0, 'gpu_temperature_c': gpu_temperature(), **memory()}]
     state = {'abort': None}

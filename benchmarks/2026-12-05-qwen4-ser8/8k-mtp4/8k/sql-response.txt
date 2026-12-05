@@ -1,0 +1,26 @@
+# How a Relational Database Executes a SELECT Query
+
+## Parsing and Semantic Analysis
+
+When a SELECT query arrives at a relational database engine, the journey begins with **parsing**. The raw SQL string is fed into a parser that validates its syntax against the language grammar, typically implemented as a recursive descent or LALR parser. The parser produces an abstract syntax tree (AST) — a tree structure representing the query's logical components. For example, given:
+
+```sql
+SELECT o.order_id, c.name, SUM(oi.quantity * oi.unit_price) AS total
+FROM orders o
+JOIN customers c ON c.id = o.customer_id
+JOIN order_items oi ON oi.order_id = o.order_id
+WHERE o.order_date >= '2024-01-01'
+GROUP BY o.order_id, c.name
+HAVING SUM(oi.quantity * oi.unit_price) > 500
+ORDER BY total DESC;
+```
+
+The parser recognizes clauses (SELECT, FROM, JOIN, WHERE, GROUP BY, HAVING, ORDER BY) and builds a tree where each node corresponds to a syntactic element. Immediately after parsing, the **semantic analyzer** walks this tree to resolve table and column references against the system catalog. It verifies that `o.order_id` actually exists in the `orders` table, that the `JOIN` conditions reference valid columns, and that aggregate functions are used correctly in the context of GROUP BY. If any reference is ambiguous or invalid, the query is rejected here with an error before any work is done against stored data.
+
+## Query Optimization
+
+The semantic analyzer hands off a validated logical query plan to the **query optimizer** — arguably the most complex component in the engine. The optimizer's job is to find an efficient execution strategy from an astronomically large space of possibilities. It operates in several phases:
+
+**Rewriting.** The optimizer applies logical transformations that preserve semantics but enable better plans. It might push predicates down (predicate pushdown), so that `WHERE o.order_date >= '2024-01-01'` is applied as early as possible rather than after the join. It can eliminate redundant subqueries, flatten outer joins into inner joins when nullability permits, or convert `IN (subquery)` into a semi-join.
+
+**Cost estimation.** The optimizer consults **statistics** maintained by the database — table cardinality (row counts), column distinctness (NDV), histogram distributions, and index selectivity. For the

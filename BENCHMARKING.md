@@ -10,6 +10,56 @@ The thinking matrix uses identical prompts for medium and high within each conte
 
 The harness validates the selected profile's saved context, threads, batch, MTP draft count and temperature before running. It requires local Ollama and pre-created profiles. It does not install models, modify daemon settings or configure power and fan controls.
 
+## Run the Qwen 4 suite
+
+Install `qwen4:35b-a3b-q4_K_M` in local Ollama. Run from the repository root with an idle server. Each command needs a new output directory. The harness sends its settings with the request and unloads Qwen 4 after each invocation.
+
+```powershell
+foreach ($draft in 0, 2, 4) {
+    python scripts/benchmark-qwen4.py --suite mtp --draft $draft --output "benchmarks/qwen4-mtp$draft"
+    if ($LASTEXITCODE -ne 0) { break }
+}
+python scripts/benchmark-qwen4.py --suite context --contexts 8k 16k 32k --draft 2 --output benchmarks/qwen4-context
+python scripts/benchmark-qwen4.py --suite thinking --think off low --draft 2 --output benchmarks/qwen4-thinking
+python scripts/benchmark-qwen4.py --suite facts --draft 2 --output benchmarks/qwen4-facts
+```
+
+The MTP suite replays the saved SQL, C#, and summary prompts with Qwen 4's chat template, thinking off, and a 512-token output cap. Use the draft setting you want to evaluate for the other suites. The context suite checks retrieval at the beginning, middle, and end of a synthetic document and scores exact line formatting separately. The thinking suite repeats the C# prompt at each selected effort with a shared thinking-and-answer budget of 1,536 tokens. The facts suite checks seven values and types in a JSON object.
+
+Each suite saves its applied context, GPU allocation, prefill speed, generation speed, time to first visible answer, peak GPU temperature, and minimum available system RAM. A short smoke request records load time before each context. Record available RAM and whether WSL is running when comparing sessions. The same temperature, memory, and `STOP` checks described below apply to these runs.
+
+### Run the 64K and 128K Qwen 4 extension
+
+Select the larger contexts explicitly. The retrieval generator uses 1,520 records at 64K and 3,040 at 128K, so the amount of text grows with the context. This run keeps the 32K comparison's 256-token response cap, draft length 2, and 95 °C cutoff. Each context saves its own evidence and can be run independently.
+
+```powershell
+foreach ($context in '64k', '128k') {
+    python scripts/benchmark-qwen4.py --suite context --contexts $context --draft 2 --retrieval-tokens 256 --max-seconds 7200 --max-gpu-temp 95 --output "benchmarks/qwen4-long/$context"
+    if ($LASTEXITCODE -ne 0) { break }
+}
+```
+
+The successful 128K q8 retry used a separate loopback Ollama instance on port 11435 with `OLLAMA_FLASH_ATTENTION=1` and `OLLAMA_KV_CACHE_TYPE=q8_0`. Use `--port 11435` and a new output directory for that run. The default port remains 11434.
+
+### Run the matched Qwen 3.8 and Qwen 4 comparison
+
+Install both tags in local Ollama. Keep the runtime, GPU backend, and background workload consistent. The comparison uses the original 512-token limit for the three timing prompts, the original 256-token limit for the 32K retrieval prompt, and a separate 3,072-token limit for C# correctness.
+
+```powershell
+foreach ($model in 'qwen3.8:27b-mtp-q4_K_M', 'qwen4:35b-a3b-q4_K_M') {
+    $name = $model.Split(':')[0]
+    $root = "benchmarks/paired-$name"
+    python scripts/benchmark-qwen4.py --model $model --suite mtp --draft 2 --output "$root/8k-mtp2"
+    if ($LASTEXITCODE -ne 0) { break }
+    python scripts/benchmark-qwen4.py --model $model --suite thinking --think off --thinking-tokens 3072 --draft 2 --output "$root/coding"
+    if ($LASTEXITCODE -ne 0) { break }
+    python scripts/benchmark-qwen4.py --model $model --suite context --contexts 32k --retrieval-tokens 256 --draft 2 --max-seconds 1800 --max-gpu-temp 95 --output "$root/32k-context"
+    if ($LASTEXITCODE -ne 0) { break }
+}
+```
+
+The longer timeout accommodates the historical Qwen 3.8 prefill time. The comparison uses the same temperature cutoff for both 32K runs and records temperatures alongside latency. For the C# check, review each saved answer, compile the code block, and exercise the frame-reading contract before comparing correctness.
+
 ## Run the non-thinking context suite
 
 Run from the repository root, against an idle local server with the requested profiles installed. Output must go to a new directory. The normal profile installer creates 8K and 16K; create larger profiles explicitly when needed:
@@ -83,6 +133,9 @@ A passing unit or syntax test does not establish Ollama behavior. Confirm full V
 
 ## Reports
 
+- [2026-12-05 Qwen 4 context scaling through 128K](benchmarks/2026-12-05-qwen4-long-context/README.md)
+- [2026-12-05 matched Qwen 3.8 and Qwen 4 comparison](benchmarks/2026-12-05-qwen-comparison/README.md)
+- [2026-12-05 Qwen 4 SER8 benchmark](benchmarks/2026-12-05-qwen4-ser8/README.md)
 - [2026-09-26 baseline benchmark report](benchmarks/2026-09-26/README.md)
 - [2026-09-27 context results and excluded attempts](benchmarks/2026-09-27-context-results.md)
 - [2026-09-28 thinking-enabled comparison](benchmarks/2026-09-28-thinking-multi-context/README.md)

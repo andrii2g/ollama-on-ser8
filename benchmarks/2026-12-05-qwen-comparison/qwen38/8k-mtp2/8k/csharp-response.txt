@@ -1,0 +1,52 @@
+```csharp
+using System;
+using System.IO;
+using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
+
+namespace NetworkProtocol
+{
+    /// <summary>
+    /// Reads one length-prefixed UTF-8 message from a NetworkStream.
+    /// The prefix is an unsigned 32-bit big-endian byte length.
+    /// </summary>
+    public static class FrameReader
+    {
+        private const int MaxPayloadSize = 1024 * 1024; // 1 MiB
+
+        /// <summary>
+        /// Reads one length-prefixed UTF-8 message from the stream.
+        /// </summary>
+        /// <param name="stream">The network stream to read from. Must not be null.</param>
+        /// <param name="cancellationToken">A token to cancel the operation.</param>
+        /// <returns>
+        /// A <see cref="Task{TResult}"/> that represents the asynchronous read operation.
+        /// The result is the decoded UTF-8 string payload.
+        /// </returns>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown if <paramref name="stream"/> is null.
+        /// </exception>
+        /// <exception cref="IOException">
+        /// Thrown if an I/O error occurs while reading from the stream,
+        /// or if the stream is closed before a complete frame is read.
+        /// </exception>
+        /// <exception cref="EndOfStreamException">
+        /// Thrown if the stream ends before the 4-byte length prefix is fully read,
+        /// or before the payload is fully read.
+        /// </exception>
+        /// <exception cref="InvalidOperationException">
+        /// Thrown if the declared payload length exceeds 1 MiB.
+        /// </exception>
+        /// <exception cref="ArgumentException">
+        /// Thrown if the payload bytes are not valid UTF-8.
+        /// </exception>
+        /// <exception cref="OperationCanceledException">
+        /// Thrown if the operation is canceled via <paramref name="cancellationToken"/>.
+        /// </exception>
+        public static async Task<string> ReadFrameAsync(NetworkStream stream, CancellationToken cancellationToken)
+        {
+            if (stream == null)
+                throw new ArgumentNullException(nameof(stream));
+
+            // Read the 4-byte big-endian length prefix, handling partial reads

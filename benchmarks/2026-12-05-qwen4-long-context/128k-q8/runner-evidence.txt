@@ -1,0 +1,10 @@
+time=2026-12-05T19:24:54.088+02:00 level=INFO source=llama_server.go:494 msg="starting llama-server" cmd="%USERPROFILE%\\AppData\\Local\\Programs\\Ollama\\lib\\ollama\\llama-server.exe --model %USERPROFILE%\\.ollama\\models\\blobs\\sha256-daea797ee6a0390bb39e5326cc8655400d2adaff038a9ef663991723546af1f5 --port 62290 --host 127.0.0.1 --no-webui --offline -c 131072 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --mmproj %USERPROFILE%\\.ollama\\models\\blobs\\sha256-fa3362663e3f003bf4b5af85b263beab3f9ca2deb1375b4237445cba3e159b2e --spec-type draft-mtp --spec-draft-n-max 2 --spec-draft-backend-sampling --load-mode mmap --cache-type-k q8_0 --cache-type-v q8_0 --flash-attn on -b 256 -ub 256 -t 6"
+llama_prepare_model_devices: using device Vulkan0 (AMD Radeon 780M Graphics) (unknown id) - 32959 MiB free
+load_tensors: offloaded 42/42 layers to GPU
+llama_kv_cache:    Vulkan0 KV buffer size =  1360.00 MiB
+llama_kv_cache:    Vulkan0 KV buffer size =   340.00 MiB
+llama_kv_cache:    Vulkan0 KV buffer size =   256.00 MiB
+llama_kv_cache:    Vulkan0 KV buffer size =    64.00 MiB
+srv    load_model: initializing, n_slots = 1, n_ctx_slot = 131072, kv_unified = 'false'
+slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 131072, n_keep = 4, task.n_tokens = 28
+slot   operator(): id  0 | task 4 | new prompt, n_ctx_slot = 131072, n_keep = 4, task.n_tokens = 115462

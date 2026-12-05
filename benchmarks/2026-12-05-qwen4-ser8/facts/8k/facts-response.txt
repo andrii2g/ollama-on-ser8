@@ -1,0 +1,9 @@
+{
+  "failed_requests": 840,
+  "affected_product_ids": 20,
+  "packet_loss_confirmed": false,
+  "data_loss_confirmed": false,
+  "coalescing_owner": "Mira",
+  "jitter_owner": "Oleh",
+  "changes_load_tested": false
+}

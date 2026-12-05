@@ -1,0 +1,121 @@
+```csharp
+using System;
+using System.IO;
+using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
+
+namespace NetworkProtocol
+{
+    /// <summary>
+    /// Reads one length-prefixed UTF-8 message from a NetworkStream.
+    /// The prefix is an unsigned 32-bit big-endian byte length.
+    /// </summary>
+    public static class FrameReader
+    {
+        private const int MaxPayloadSize = 1024 * 1024; // 1 MiB
+
+        /// <summary>
+        /// Reads one length-prefixed UTF-8 message from the stream.
+        /// </summary>
+        /// <param name="stream">The network stream to read from. Must not be null.</param>
+        /// <param name="cancellationToken">A token to cancel the operation.</param>
+        /// <returns>
+        /// A <see cref="Task{TResult}"/> that represents the asynchronous read operation.
+        /// The result is the decoded UTF-8 string payload.
+        /// </returns>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown if <paramref name="stream"/> is null.
+        /// </exception>
+        /// <exception cref="IOException">
+        /// Thrown if an I/O error occurs while reading from the stream,
+        /// or if the stream is closed before a complete frame is read.
+        /// </exception>
+        /// <exception cref="EndOfStreamException">
+        /// Thrown if the stream ends before the 4-byte length prefix is fully read,
+        /// or before the payload is fully read.
+        /// </exception>
+        /// <exception cref="InvalidOperationException">
+        /// Thrown if the declared payload length exceeds 1 MiB.
+        /// </exception>
+        /// <exception cref="ArgumentException">
+        /// Thrown if the payload bytes are not valid UTF-8.
+        /// </exception>
+        /// <exception cref="OperationCanceledException">
+        /// Thrown if the operation is canceled via <paramref name="cancellationToken"/>.
+        /// </exception>
+        public static async Task<string> ReadFrameAsync(NetworkStream stream, CancellationToken cancellationToken)
+        {
+            if (stream == null)
+                throw new ArgumentNullException(nameof(stream));
+
+            // Read the 4-byte big-endian length prefix, handling partial reads.
+            byte[] lengthBytes = new byte[4];
+            int totalRead = 0;
+            while (totalRead < 4)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                int bytesRead = await stream.ReadAsync(lengthBytes, totalRead, 4 - totalRead, cancellationToken).ConfigureAwait(false);
+                if (bytesRead == 0)
+                    throw new EndOfStreamException("Stream ended before the 4-byte length prefix was fully read.");
+                totalRead += bytesRead;
+            }
+
+            // Decode the unsigned 32-bit big-endian length.
+            uint payloadLength = (uint)(lengthBytes[0] << 24)
+                               | (uint)(lengthBytes[1] << 16)
+                               | (uint)(lengthBytes[2] << 8)
+                               | (uint)lengthBytes[3];
+
+            // Reject payloads larger than 1 MiB before allocating.
+            if (payloadLength > MaxPayloadSize)
+                throw new InvalidOperationException($"Payload length {payloadLength} exceeds the maximum allowed size of {MaxPayloadSize} bytes.");
+
+            // Read the payload, handling partial reads.
+            byte[] payload = new byte[payloadLength];
+            totalRead = 0;
+            while (totalRead < payloadLength)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                int bytesRead = await stream.ReadAsync(payload, totalRead, (int)(payloadLength - totalRead), cancellationToken).ConfigureAwait(false);
+                if (bytesRead == 0)
+                    throw new EndOfStreamException("Stream ended before the payload was fully read.");
+                totalRead += bytesRead;
+            }
+
+            // Decode UTF-8, throwing on invalid sequences.
+            try
+            {
+                return Encoding.UTF8.GetString(payload);
+            }
+            catch (ArgumentException ex)
+            {
+                throw new ArgumentException("Payload is not valid UTF-8.", ex);
+            }
+        }
+    }
+}
+```
+
+### Return and Exception Contract
+
+- **Return**: A `Task<string>` that completes with the decoded UTF-8 string payload. A zero-length payload returns an empty string (`""`).
+- **Exceptions**:
+  - `ArgumentNullException`: If `stream` is null.
+  - `EndOfStreamException`: If the stream ends before the 4-byte length prefix is fully read, or before the declared payload is fully read.
+  - `InvalidOperationException`: If the declared payload length exceeds 1 MiB (1,048,576 bytes).
+  - `ArgumentException`: If the payload bytes are not valid UTF-8.
+  - `OperationCanceledException`: If the provided `CancellationToken` is canceled during the operation.
+  - `IOException`: If an underlying I/O error occurs (e.g., connection reset).
+
+### Five Edge Cases Explained
+
+1. **Partial Reads**: `NetworkStream.ReadAsync` may return fewer bytes than requested, even if more data is available. The implementation uses a loop to accumulate bytes until the full length prefix (4 bytes) or payload is read, ensuring correctness regardless of how the network delivers data.
+
+2. **EOF Before a Frame**: If the stream ends before all 4 bytes of the length prefix are received, the method throws `EndOfStreamException`. This prevents interpreting incomplete length data as a valid frame.
+
+3. **EOF Inside a Frame**: If the stream ends after the length prefix is read but before the full payload is received, the method throws `EndOfStreamException`. This distinguishes a truncated frame from a complete one.
+
+4. **Zero-Length Payloads**: A length prefix of `0` is valid. The method allocates a zero-length byte array, skips the payload read loop, and returns an empty string. This is handled naturally by the loop condition (`totalRead < payloadLength` is false when `payloadLength` is 0).
+
+5. **Invalid UTF-8**: The payload bytes are decoded using `Encoding.UTF8.GetString`, which throws `ArgumentException` if the byte sequence is not valid UTF-8. This is caught and rethrown as a clearer `ArgumentException` with a descriptive message, ensuring the caller knows the failure is due to encoding, not I/O.

@@ -1,0 +1,27 @@
+## Incident Summary: Cache Expiration Storm
+
+### Timeline
+
+- **09:05** — A cache configuration change was applied, setting all product keys to expire simultaneously at 09:15.
+- **09:15** — Cache expiration triggered. Request rate held steady at 120 requests/second, but database reads surged from 40 to 960 queries/second (a 24× increase). Application CPU remained below 55%. The connection pool hit its 100-connection limit. Request p95 latency rose from 180 ms to 4.8 seconds. Between 09:15 and 09:22, 840 requests returned HTTP 503.
+- **09:18** — On-call engineer rolled back the configuration. This stopped new synchronized expirations but did not restore already-expired cache entries.
+- **09:22** — A controlled cache warm-up completed. p95 returned to 190 ms. No failed database nodes were found. No confirmed data loss or unauthorized access occurred.
+
+### Confirmed Cause
+
+Synchronized expiration of all product cache keys at a single moment, combined with duplicate concurrent loads for the same 20 product IDs, created a cache stampede. These two mechanisms are confirmed by logs and database team findings.
+
+### Contributing Factors
+
+- **Synchronized TTL:** All keys shared an identical expiration time, eliminating natural load distribution.
+- **Duplicate loads:** Multiple concurrent requests for the same product IDs each issued independent database queries rather than coalescing into a single load.
+- **Network packet loss:** Suggested as a possible factor but not measured; remains a hypothesis.
+
+### Actions
+
+| Action | Owner | Deadline | Rationale |
+|--------|-------|----------|-----------|
+| Per-key request coalescing | Mira | Tuesday | Ensures only one database query executes per key under concurrent load, directly eliminating the duplicate-load amplification mechanism. |
+| TTL jitter | Oleh | Wednesday | Randomizes expiration times across keys, preventing synchronized mass expiration and the resulting stampede. |
+| Load tests (both changes) | Team | Before deployment | Validates that each change performs as intended under realistic conditions; effectiveness is not assumed prior to testing. |
+| Stale-cache fallback review | Team | Pending | Would serve slightly outdated data during cache misses, reducing database pressure;
